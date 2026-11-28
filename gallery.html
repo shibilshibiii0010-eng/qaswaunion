@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Union Memories – Visual Archives | QASWA</title>
+    <meta name="description" content="Explore the official photographic repository of QASWA. High-resolution records of union assemblies, picnics, sports, and campus milestones at SFADC Odamala.">
+    
+    <!-- Open Graph & Meta -->
+    <meta property="og:title" content="Union Memories – Visual Archives | QASWA">
+    <meta property="og:description" content="Preserving every milestone, campus celebration, field expedition, and shared triumph from our class journey.">
+    <meta property="og:image" content="sfadc_college_campus.jpg">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#071026">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+    <link rel="apple-touch-icon" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="preload" as="image" href="sfadc_college_campus.jpg">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="global-search.js" defer></script>
+    <script src="gallery.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body class="qaswa-gallery-page">
+
+    <!-- ======================================================================
+         1. PROFESSIONAL NAVY BLUE & GOLD NAVIGATION BAR
+         ====================================================================== -->
+    <nav class="navbar ultimate-navbar" id="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="brand-emblem-wrap">
+                        <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="logo-text">QASWA</span>
+                        <span class="logo-tagline">COLLEGE CLASS UNION</span>
+                    </div>
+                </a>
+            </div>
+
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn" aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="committee.html">Committee</a></li>
+                <li><a href="coordinators.html">Coordinators</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="announcements.html">Notices</a></li>
+                <li class="mobile-only"><a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a></li>
+            </ul>
+
+            <div class="nav-actions desktop-only">
+                <a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         2. UNION MEMORIES – GALLERY DIRECTORY SECTION
+         Matches Reference: media_1795504845627_ff4dc36f.jpg
+         ====================================================================== -->
+    <section class="qaswa-gallery-directory-section" id="gallery-section">
+        <!-- Soft, Blurred, Warm Cream and Golden Overlay -->
+        <div class="gallery-bg-overlay"></div>
+
+        <!-- Ambient Greenery Vignette Accents -->
+        <div class="gallery-greenery-accent-left"></div>
+        <div class="gallery-greenery-accent-right"></div>
+
+        <div class="gallery-inner-container">
+            
+            <!-- Hero Two-Column Row -->
+            <div class="gallery-hero-row">
+                
+                <!-- Left: Overlapping Polaroid Vintage Collage -->
+                <div class="polaroid-collage-wrap">
+                    <div class="polaroid-item polaroid-1">
+                        <div class="polaroid-img-frame">
+                            <img src="qaswa_members_banner.jpg" alt="Class Union Assembly" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="polaroid-item polaroid-2">
+                        <div class="polaroid-img-frame">
+                            <img src="sfadc_college_campus.jpg" alt="SFADC College Campus Odamala" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Header Content -->
+                <div class="gallery-hero-text">
+                    <div class="gallery-living-badge">
+                        <i class="fas fa-camera"></i>
+                        <span>LIVING VISUAL ARCHIVES</span>
+                    </div>
+
+                    <h1 class="gallery-main-title">
+                        <span class="title-union">Union</span> <span class="title-memories">Memories</span>
+                    </h1>
+
+                    <p class="gallery-main-subtitle">
+                        Preserving every milestone, campus celebration, field expedition, and shared triumph from our class journey.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Search Bar & Category Filters -->
+            <div class="gallery-controls-wrap">
+                <div class="gallery-search-pill">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="gallery-search" class="gallery-search-input" placeholder="Search photographs by keyword, category, or event..." aria-label="Search photographs">
+                </div>
+
+                <div class="gallery-filter-pills" id="gallery-filter-bar">
+                    <button class="gallery-filter-pill active" data-category="all">
+                        <span>All Memories</span>
+                        <span class="pill-count-badge" id="count-all">37</span>
+                    </button>
+                    <button class="gallery-filter-pill" data-category="events">
+                        <span>Events</span>
+                        <span class="pill-count-badge" id="count-events">24</span>
+                    </button>
+                    <button class="gallery-filter-pill" data-category="picnic">
+                        <span>Picnic &amp; Tours</span>
+                        <span class="pill-count-badge" id="count-picnic">5</span>
+                    </button>
+                    <button class="gallery-filter-pill" data-category="meetings">
+                        <span>Meetings</span>
+                        <span class="pill-count-badge" id="count-meetings">0</span>
+                    </button>
+                    <button class="gallery-filter-pill" data-category="celebrations">
+                        <span>Celebrations</span>
+                        <span class="pill-count-badge" id="count-celebrations">3</span>
+                    </button>
+                    <button class="gallery-filter-pill" data-category="sports">
+                        <span>Sports</span>
+                        <span class="pill-count-badge" id="count-sports">5</span>
+                    </button>
+                    <!-- Dedicated PANGTHI Gallery Folder -->
+                    <button class="gallery-filter-pill pangthi-folder-pill" data-category="pangthi" id="pill-pangthi" title="Dedicated PANGTHI Class Archive Folder">
+                        <i class="fas fa-folder-open folder-icon"></i>
+                        <span>PANGTHI Folder</span>
+                        <span class="pill-count-badge" id="count-pangthi">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Folder Breadcrumb Header (Visible when PANGTHI folder is open) -->
+            <div class="folder-active-header" id="folder-active-breadcrumb" style="display: none;">
+                <div class="folder-header-info">
+                    <span class="folder-active-tag"><i class="fas fa-folder-open"></i> ACTIVE ARCHIVE FOLDER</span>
+                    <h2 class="folder-active-title">PANGTHI Special Media Vault</h2>
+                    <p class="folder-active-subtitle">Viewing segregated photographs from the PANGTHI student newspaper coverage.</p>
+                </div>
+                <div class="folder-header-btns">
+                    <a href="newspaper.html" class="btn-folder-newspaper"><i class="fas fa-newspaper"></i> Read PANGTHI Newspaper</a>
+                    <button class="btn-folder-return" onclick="closeFolder()"><i class="fas fa-arrow-left"></i> Return to All Memories</button>
+                </div>
+            </div>
+
+            <!-- 4-Column Photo Cards Grid (Rendered and Synced via gallery.js) -->
+            <div class="gallery-grid-4col" id="gallery-container">
+                
+                <!-- Fallback Initial Cards matching Reference Image -->
+                <div class="qaswa-gallery-card show" onclick="openGalleryLightbox(0)">
+                    <span class="gallery-card-badge">CELEBRATIONS</span>
+                    <img src="https://i.ibb.co/jvdYTqqK/qaswa1.webp" alt="QASWA Students Union 5th Anniversary" class="gallery-card-img" loading="lazy">
+                    <div class="gallery-card-overlay">
+                        <div class="gallery-card-zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+
+                <div class="qaswa-gallery-card show" onclick="openGalleryLightbox(1)">
+                    <span class="gallery-card-badge">SPORTS</span>
+                    <img src="https://i.ibb.co/GQrJj3hz/last4.webp" alt="Inter-Batch Football Championship Squad" class="gallery-card-img" loading="lazy">
+                    <div class="gallery-card-overlay">
+                        <div class="gallery-card-zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+
+                <div class="qaswa-gallery-card show" onclick="openGalleryLightbox(2)">
+                    <span class="gallery-card-badge">SPORTS</span>
+                    <img src="https://i.ibb.co/spH2D84C/last4-Copy.webp" alt="Annual Athletics Jersey Unveiling" class="gallery-card-img" loading="lazy">
+                    <div class="gallery-card-overlay">
+                        <div class="gallery-card-zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+
+                <div class="qaswa-gallery-card show" onclick="openGalleryLightbox(3)">
+                    <span class="gallery-card-badge">EVENTS</span>
+                    <img src="https://i.ibb.co/BV8npvgy/Work-8.png" alt="Class Academic Convocation" class="gallery-card-img" loading="lazy">
+                    <div class="gallery-card-overlay">
+                        <div class="gallery-card-zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More Pagination Button -->
+            <div class="gallery-load-more-wrap" id="load-more-wrap" style="display: none;">
+                <button type="button" class="btn-load-more-memories" id="load-more-btn">
+                    <i class="fas fa-redo"></i>
+                    <span>Load More Photographs</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. FULL-SCREEN LIGHTBOX MODAL
+         ====================================================================== -->
+    <div class="gallery-lightbox-overlay" id="galleryLightboxModal" role="dialog" aria-modal="true" aria-label="Photo Lightbox Viewer">
+        <div class="gallery-lightbox-dialog">
+            <div class="gallery-lightbox-topbar">
+                <span class="gallery-lightbox-counter" id="galleryLightboxCounter">1 / 37</span>
+                <div class="gallery-lightbox-controls">
+                    <button type="button" class="gallery-lightbox-btn" onclick="zoomInGallery()" title="Zoom In" aria-label="Zoom In">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button type="button" class="gallery-lightbox-btn" onclick="zoomOutGallery()" title="Zoom Out" aria-label="Zoom Out">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button type="button" class="gallery-lightbox-btn" onclick="shareGalleryPhoto()" title="Copy Shareable Link" aria-label="Share Photo">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                    <a id="galleryLightboxDownload" class="gallery-lightbox-btn" download target="_blank" title="Download High-Res" aria-label="Download Photo">
+                        <i class="fas fa-download"></i>
+                    </a>
+                    <button type="button" class="gallery-lightbox-btn" onclick="closeGalleryLightbox()" title="Close (Esc)" aria-label="Close Lightbox">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <img id="galleryLightboxImg" src="" alt="Full-Screen Photo Display">
+
+            <button type="button" class="gallery-lightbox-arrow gallery-lightbox-prev" onclick="prevGalleryImage()" aria-label="Previous Photo">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" class="gallery-lightbox-arrow gallery-lightbox-next" onclick="nextGalleryImage()" aria-label="Next Photo">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         4. ULTIMATE FOOTER
+         ====================================================================== -->
+    <footer class="ultimate-footer">
+        <div class="container">
+            <div class="footer-main-grid">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="logo-link" style="margin-bottom: 14px; display: inline-flex;">
+                        <div class="brand-emblem-wrap" style="width: 44px; height: 44px;">
+                            <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                        </div>
+                        <div class="brand-text-block">
+                            <span class="logo-text" style="font-size: 1.25rem;">QASWA</span>
+                            <span class="logo-tagline" style="font-size: 0.65rem;">COLLEGE CLASS UNION</span>
+                        </div>
+                    </a>
+                    <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; line-height: 1.6; margin-top: 10px;">
+                        The official class union representing the sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala, functioning under the IMAD Students' Union.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="committee.html">Committee</a></li>
+                        <li><a href="coordinators.html">Coordinators</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="newspaper.html">PANGTHI Newspaper</a></li>
+                        <li><a href="achievements.html">Achievements</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Us -->
+                <div class="footer-col footer-contact-list">
+                    <h4>Contact Us</h4>
+                    <p>
+                        <i class="fas fa-phone-alt" style="color: #E5B84B;"></i>
+                        <span>+91 98765 43210</span>
+                    </p>
+                    <p>
+                        <i class="far fa-envelope" style="color: #E5B84B;"></i>
+                        <a href="mailto:qaswa13b@gmail.com">qaswa13b@gmail.com</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt" style="color: #E5B84B;"></i>
+                        <span>SFADC Odamala, Kerala, India</span>
+                    </p>
+                </div>
+
+                <!-- Col 4: Follow Us -->
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-row">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/qaswa_union_/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="footer-slogan-script">
+                        Together We Grow...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div>
+                    &copy; 2026 QASWA College Class Union. All Rights Reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="feedback.html">Feedback</a>
+                    <span style="margin: 0 10px; color: rgba(255, 255, 255, 0.3);">|</span>
+                    <a href="union_control_x7z.html">CMS / Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top floating button -->
+    <a href="#main-nav" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* ==========================================================================
+   QASWA OFFICIAL MEMBERSHIP APPLICATION STYLES
+   Institutional Royal Navy & Gold Theme
+   ========================================================================== */
+
+body.join-body {
+    background-color: var(--surface-bg);
+    background-image: 
+        radial-gradient(rgba(10, 18, 36, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 0%, rgba(248, 249, 250, 1) 100%);
+    background-size: 28px 28px, 100% 100%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    margin: 0;
+    color: var(--slate-800);
+}
+
+.join-wrapper {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.join-card {
+    background: #FFFFFF;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--slate-200);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Left Brand Panel */
+.brand-panel {
+    background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 50%, var(--navy-850) 100%);
+    padding: 56px 44px;
+    color: #FFFFFF;
+    position: relative;
+    border-right: 1px solid rgba(198, 161, 91, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand-panel::before {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(198, 161, 91, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.mini-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.mini-logo .union-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1.5px solid var(--gold-500);
+}
+
+.mini-logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.05em;
+}
+
+.panel-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+}
+
+.panel-title .gold-accent {
+    color: var(--gold-400);
+}
+
+.panel-desc {
+    color: var(--slate-300);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin-bottom: 36px;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.features-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: var(--slate-200);
+    font-weight: 500;
+}
+
+.features-list li i {
+    color: var(--gold-400);
+    font-size: 1.1rem;
+}
+
+.panel-footer-stat {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    color: var(--slate-400);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Right Form Panel */
+.form-panel {
+    padding: 56px 48px;
+    background: #FFFFFF;
+}
+
+.form-header h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--navy-900);
+    margin-bottom: 6px;
+}
+
+.form-header p {
+    color: var(--slate-500);
+    font-size: 0.92rem;
+    margin-bottom: 30px;
+}
+
+.qaswa-form .input-field {
+    margin-bottom: 20px;
+}
+
+.qaswa-form .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.qaswa-form label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--navy-900);
+    margin-bottom: 6px;
+}
+
+.qaswa-form input,
+.qaswa-form select,
+.qaswa-form textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    background: var(--slate-50);
+    color: var(--navy-900);
+    font-family: inherit;
+    font-size: 0.94rem;
+    transition: var(--transition-fast);
+}
+
+.qaswa-form input:focus,
+.qaswa-form select:focus,
+.qaswa-form textarea:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: var(--gold-500);
+    box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.15);
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    font-size: 1rem;
+}
+
+.footer-text {
+    font-size: 0.78rem;
+    color: var(--slate-400);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer-text a {
+    color: var(--gold-600);
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .join-card {
+        grid-template-columns: 1fr;
+    }
+    .brand-panel {
+        display: none;
+    }
+    .form-panel {
+        padding: 36px 24px;
+    }
+}

@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QASWA Committee – Democratic Student Leadership | QASWA</title>
+    <meta name="description" content="Discover the leadership heritage of QASWA. Executive committees, elected leadership cabinets, and tenures from 2021 to 2027 at SFADC Odamala.">
+    
+    <!-- Open Graph & Meta -->
+    <meta property="og:title" content="QASWA Committee – Democratic Student Leadership">
+    <meta property="og:description" content="Leading with institutional excellence, visionary governance, and student fraternity from 2021 to 2027.">
+    <meta property="og:image" content="sfadc_college_campus.jpg">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#071026">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+    <link rel="apple-touch-icon" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="committee.css">
+    <link rel="preload" as="image" href="sfadc_college_campus.jpg">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="global-search.js" defer></script>
+    <script src="committee.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body class="committee-page">
+
+    <!-- ======================================================================
+         1. PROFESSIONAL NAVY BLUE & GOLD NAVIGATION BAR
+         ====================================================================== -->
+    <nav class="navbar ultimate-navbar" id="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="brand-emblem-wrap">
+                        <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="logo-text">QASWA</span>
+                        <span class="logo-tagline">COLLEGE CLASS UNION</span>
+                    </div>
+                </a>
+            </div>
+
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn" aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="committee.html" class="active">Committee</a></li>
+                <li><a href="coordinators.html">Coordinators</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="announcements.html">Notices</a></li>
+                <li class="mobile-only"><a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a></li>
+            </ul>
+
+            <div class="nav-actions desktop-only">
+                <a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         2. QASWA COMMITTEE DIRECTORY SECTION
+         Matches Reference: media_1795522471216_6a30091c.jpg
+         ====================================================================== -->
+    <section class="qaswa-committee-directory-section" id="committee-section">
+        <!-- Soft, Blurred, Warm Cream and Golden Overlay -->
+        <div class="committee-bg-overlay"></div>
+
+        <!-- Ambient Greenery Vignette Corner Accents -->
+        <div class="committee-greenery-accent"></div>
+        <div class="committee-greenery-accent-right"></div>
+        <div class="committee-greenery-accent-bottom"></div>
+        <div class="committee-greenery-accent-bottom-right"></div>
+
+        <div class="committee-inner-container">
+            
+            <!-- Hero Heading: QASWA Committee -->
+            <div class="committee-hero-wrap">
+                <div class="comm-leadership-badge">
+                    <i class="fas fa-users"></i>
+                    <span>DEMOCRATIC STUDENT LEADERSHIP</span>
+                </div>
+
+                <h1 class="committee-main-title">
+                    <span class="title-qaswa">QASWA</span> <span class="title-committee">Committee</span>
+                </h1>
+
+                <p class="committee-main-subtitle">
+                    Leading with institutional excellence, visionary governance, and student fraternity from 2021 to 2027.
+                </p>
+            </div>
+
+            <!-- Search Bar & Tenure Filter Pills -->
+            <div class="comm-controls-wrap">
+                <div class="comm-search-pill">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="comm-search" class="comm-search-input" placeholder="Search leaders by name, role (e.g. President, Secretary), or tenure..." aria-label="Search committee leaders">
+                </div>
+
+                <div class="tenure-filter-pills" id="tenure-filter-bar">
+                    <button class="tenure-filter-pill active" data-tenure="all">
+                        <i class="fas fa-layer-group"></i>
+                        <span>All Tenures</span>
+                        <span class="pill-count-badge" id="count-all-tenures">30</span>
+                    </button>
+                    <button class="tenure-filter-pill" data-tenure="2026-2027">
+                        <i class="fas fa-star"></i>
+                        <span>2026 – 2027 (Live)</span>
+                    </button>
+                    <button class="tenure-filter-pill" data-tenure="2025-2026">
+                        <span>2025 – 2026</span>
+                    </button>
+                    <button class="tenure-filter-pill" data-tenure="2024-2025">
+                        <span>2024 – 2025</span>
+                    </button>
+                    <button class="tenure-filter-pill" data-tenure="2023-2024">
+                        <span>2023 – 2024</span>
+                    </button>
+                    <button class="tenure-filter-pill" data-tenure="2022-2023">
+                        <span>2022 – 2023</span>
+                    </button>
+                    <button class="tenure-filter-pill" data-tenure="2021-2022">
+                        <span>2021 – 2022</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="comm-empty-state" class="comm-empty-state" style="display: none;">
+                <i class="fas fa-user-shield"></i>
+                <h3>No Committee Leaders Found</h3>
+                <p>No leaders matched your search query. Please try searching with a different name, role or year.</p>
+            </div>
+
+            <!-- ==============================================================
+                 TENURE 1: 2026 – 2027 (INCUMBENT LIVE FIRESTORE CABINET)
+                 ============================================================== -->
+            <section class="year-section" data-tenure="2026-2027">
+                <div class="tenure-badge-row">
+                    <div class="tenure-cabinet-badge">
+                        <i class="fas fa-crown"></i>
+                        <span>EXECUTIVE CABINET 2026 – 2027 (INCUMBENT)</span>
+                    </div>
+                    <div class="tenure-gold-line"></div>
+                </div>
+
+                <div id="committee-container" class="committee-grid">
+                    <!-- Populated live by committee.js from Firestore with fallback -->
+                    <div class="qaswa-comm-card show" data-name="riswan p" data-role="president" data-tenure="2026-2027">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="https://i.ibb.co/rRNcL1Cs/519.jpg" alt="Riswan P" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Riswan P</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>President</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Malappuram, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:riswan.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Riswan P" aria-label="Email Riswan P"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCommitteeDetails('Riswan P', 'President', 'riswan.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="musthafa o" data-role="general secretary" data-tenure="2026-2027">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">GENERAL SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="https://i.ibb.co/BHCTNqw0/515.jpg" alt="Musthafa O" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Musthafa O</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>General Secretary</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Malappuram, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:musthafa.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Musthafa O" aria-label="Email Musthafa O"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCommitteeDetails('Musthafa O', 'General Secretary', 'musthafa.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="yahqoob vk" data-role="treasurer" data-tenure="2026-2027">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">TREASURER</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="https://i.ibb.co/5X1CYyNf/518.jpg" alt="Yahqoob VK" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Yahqoob VK</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Treasurer</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Palakkad, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:yahqoob.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Yahqoob VK" aria-label="Email Yahqoob VK"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCommitteeDetails('Yahqoob VK', 'Treasurer', 'yahqoob.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="ziyad v" data-role="vice president" data-tenure="2026-2027">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">VICE PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="https://i.ibb.co/XkFfJQcF/483.jpg" alt="Ziyad V" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Ziyad V</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Vice President</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Malappuram, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:ziyad.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Ziyad V" aria-label="Email Ziyad V"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCommitteeDetails('Ziyad V', 'Vice President', 'ziyad.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="ameen pk" data-role="joint secretary" data-tenure="2026-2027">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">JOINT SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="470.JPG" alt="Ameen PK" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Ameen PK</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Joint Secretary</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Malappuram, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:ameen.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Ameen PK" aria-label="Email Ameen PK"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCommitteeDetails('Ameen PK', 'Joint Secretary', 'ameen.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 TENURE 2: 2025 – 2026
+                 ============================================================== -->
+            <section class="year-section" data-tenure="2025-2026">
+                <div class="tenure-badge-row">
+                    <div class="tenure-cabinet-badge historical">
+                        <i class="fas fa-landmark"></i>
+                        <span>EXECUTIVE CABINET 2025 – 2026</span>
+                    </div>
+                    <div class="tenure-gold-line"></div>
+                </div>
+                <div class="committee-grid">
+                    <div class="qaswa-comm-card show" data-name="sahad" data-role="president" data-tenure="2025-2026">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="490.JPG" alt="Sahad" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Sahad</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>President</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Palakkad, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:sahad.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Sahad" aria-label="Email Sahad"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Sahad', 'President', 'sahad.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="ahadhal" data-role="secretary" data-tenure="2025-2026">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="511.JPG" alt="Ahadhal" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Ahadhal</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Secretary</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Palakkad, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:ahadhal.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Ahadhal" aria-label="Email Ahadhal"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Ahadhal', 'Secretary', 'ahadhal.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="aseem" data-role="treasurer" data-tenure="2025-2026">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">TREASURER</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="497.JPG" alt="Aseem" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Aseem</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Treasurer</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Malappuram, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:aseem.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Aseem" aria-label="Email Aseem"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Aseem', 'Treasurer', 'aseem.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="shayal" data-role="vice president" data-tenure="2025-2026">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">VICE PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="496.JPG" alt="Shayal" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Shayal</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Vice President</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Malappuram, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:shayal.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Shayal" aria-label="Email Shayal"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Shayal', 'Vice President', 'shayal.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="hisham" data-role="joint secretary" data-tenure="2025-2026">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">JOINT SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="509.JPG" alt="Hisham" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Hisham</h3>
+                            <div class="comm-designation-text">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Joint Secretary</span>
+                            </div>
+                            <div class="comm-location-text">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Malappuram, Kerala</span>
+                            </div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:hisham.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Hisham" aria-label="Email Hisham"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Hisham', 'Joint Secretary', 'hisham.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 TENURE 3: 2024 – 2025
+                 ============================================================== -->
+            <section class="year-section" data-tenure="2024-2025">
+                <div class="tenure-badge-row">
+                    <div class="tenure-cabinet-badge historical">
+                        <i class="fas fa-landmark"></i>
+                        <span>EXECUTIVE CABINET 2024 – 2025</span>
+                    </div>
+                    <div class="tenure-gold-line"></div>
+                </div>
+                <div class="committee-grid">
+                    <div class="qaswa-comm-card show" data-name="shibil" data-role="president" data-tenure="2024-2025">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="514.JPG" alt="Shibil" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Shibil</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>President</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Palakkad, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:shibil.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Shibil"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Shibil', 'President', 'shibil.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="adhil" data-role="secretary" data-tenure="2024-2025">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="484.JPG" alt="Adhil" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Adhil</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Secretary</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:adhil.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Adhil"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Adhil', 'Secretary', 'adhil.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="rinshad" data-role="treasurer" data-tenure="2024-2025">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">TREASURER</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="495.JPG" alt="Rinshad" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Rinshad</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Treasurer</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Palakkad, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:rinshad.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Rinshad"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Rinshad', 'Treasurer', 'rinshad.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="mis'ab" data-role="vice president" data-tenure="2024-2025">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">VICE PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="504.JPG" alt="Mis'ab" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Mis'ab</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Vice President</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Palakkad, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:misab.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Mis'ab"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Mis\'ab', 'Vice President', 'misab.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="mikhdad" data-role="joint secretary" data-tenure="2024-2025">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">JOINT SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="492.JPG" alt="Mikhdad" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Mikhdad</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Joint Secretary</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:mikhdad.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Mikhdad"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Mikhdad', 'Joint Secretary', 'mikhdad.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 TENURE 4: 2023 – 2024
+                 ============================================================== -->
+            <section class="year-section" data-tenure="2023-2024">
+                <div class="tenure-badge-row">
+                    <div class="tenure-cabinet-badge historical">
+                        <i class="fas fa-landmark"></i>
+                        <span>EXECUTIVE CABINET 2023 – 2024</span>
+                    </div>
+                    <div class="tenure-gold-line"></div>
+                </div>
+                <div class="committee-grid">
+                    <div class="qaswa-comm-card show" data-name="rayyan" data-role="president" data-tenure="2023-2024">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="505.JPG" alt="Rayyan" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Rayyan</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>President</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:rayyan.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Rayyan"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Rayyan', 'President', 'rayyan.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="ziyad" data-role="secretary" data-tenure="2023-2024">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="483.JPG" alt="Ziyad" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Ziyad</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Secretary</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:ziyad.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Ziyad"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Ziyad', 'Secretary', 'ziyad.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="adhil" data-role="treasurer" data-tenure="2023-2024">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">TREASURER</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="484.JPG" alt="Adhil" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Adhil</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Treasurer</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:adhil.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Adhil"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Adhil', 'Treasurer', 'adhil.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="rinshad" data-role="vice president" data-tenure="2023-2024">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">VICE PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="495.JPG" alt="Rinshad" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Rinshad</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Vice President</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Palakkad, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:rinshad.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Rinshad"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Rinshad', 'Vice President', 'rinshad.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="husni" data-role="joint secretary" data-tenure="2023-2024">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">JOINT SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="502.JPG" alt="Husni" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Husni</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Joint Secretary</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Palakkad, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:husni.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Husni"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Husni', 'Joint Secretary', 'husni.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 TENURE 5: 2022 – 2023
+                 ============================================================== -->
+            <section class="year-section" data-tenure="2022-2023">
+                <div class="tenure-badge-row">
+                    <div class="tenure-cabinet-badge historical">
+                        <i class="fas fa-landmark"></i>
+                        <span>EXECUTIVE CABINET 2022 – 2023</span>
+                    </div>
+                    <div class="tenure-gold-line"></div>
+                </div>
+                <div class="committee-grid">
+                    <div class="qaswa-comm-card show" data-name="rayyan" data-role="president" data-tenure="2022-2023">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="505.JPG" alt="Rayyan" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Rayyan</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>President</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:rayyan.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Rayyan"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Rayyan', 'President', 'rayyan.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="shibil" data-role="secretary" data-tenure="2022-2023">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="489.JPG" alt="Shibil" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Shibil</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Secretary</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:shibil.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Shibil"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Shibil', 'Secretary', 'shibil.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="riswan" data-role="treasurer" data-tenure="2022-2023">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">TREASURER</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="513.JPG" alt="Riswan" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Riswan</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Treasurer</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:riswan.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Riswan"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Riswan', 'Treasurer', 'riswan.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="adhil" data-role="vice president" data-tenure="2022-2023">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">VICE PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="484.JPG" alt="Adhil" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Adhil</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Vice President</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:adhil.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Adhil"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Adhil', 'Vice President', 'adhil.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="sahal" data-role="joint secretary" data-tenure="2022-2023">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">JOINT SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="508.JPG" alt="Sahal" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Sahal</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Joint Secretary</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Palakkad, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:sahal.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Sahal"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Sahal', 'Joint Secretary', 'sahal.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 TENURE 6: 2021 – 2022 (FOUNDATION CABINET)
+                 ============================================================== -->
+            <section class="year-section" data-tenure="2021-2022">
+                <div class="tenure-badge-row">
+                    <div class="tenure-cabinet-badge historical">
+                        <i class="fas fa-landmark"></i>
+                        <span>FOUNDATION CABINET 2021 – 2022</span>
+                    </div>
+                    <div class="tenure-gold-line"></div>
+                </div>
+                <div class="committee-grid">
+                    <div class="qaswa-comm-card show" data-name="mis'ab" data-role="president" data-tenure="2021-2022">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="504.JPG" alt="Mis'ab" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Mis'ab</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>President</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Palakkad, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:misab.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Mis'ab"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Mis\'ab', 'President', 'misab.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="shayal" data-role="secretary" data-tenure="2021-2022">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="496.JPG" alt="Shayal" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Shayal</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Secretary</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:shayal.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Shayal"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Shayal', 'Secretary', 'shayal.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="rinshad" data-role="treasurer" data-tenure="2021-2022">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">TREASURER</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="495.JPG" alt="Rinshad" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Rinshad</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Treasurer</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Palakkad, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:rinshad.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Rinshad"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Rinshad', 'Treasurer', 'rinshad.qaswa@gmail.com', 'Palakkad, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="adhil" data-role="vice president" data-tenure="2021-2022">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">VICE PRESIDENT</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="484.JPG" alt="Adhil" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Adhil</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Vice President</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:adhil.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Adhil"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Adhil', 'Vice President', 'adhil.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qaswa-comm-card show" data-name="sawad" data-role="joint secretary" data-tenure="2021-2022">
+                        <div class="comm-badge-wrap">
+                            <span class="comm-card-role-badge">JOINT SECRETARY</span>
+                        </div>
+                        <div class="comm-photo-wrap">
+                            <img src="487.JPG" alt="Sawad" loading="lazy">
+                        </div>
+                        <div class="comm-card-content">
+                            <h3 class="comm-member-name">Sawad</h3>
+                            <div class="comm-designation-text"><i class="fas fa-user-shield"></i> <span>Joint Secretary</span></div>
+                            <div class="comm-location-text"><i class="fas fa-map-marker-alt"></i> <span>Malappuram, Kerala</span></div>
+                            <div class="comm-card-actions">
+                                <a href="mailto:sawad.qaswa@gmail.com" class="comm-action-btn email-btn" title="Email Sawad"><i class="fas fa-envelope"></i></a>
+                                <button type="button" class="comm-action-btn copy-btn" title="Copy Details" onclick="copyCommitteeDetails('Sawad', 'Joint Secretary', 'sawad.qaswa@gmail.com', 'Malappuram, Kerala')"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </section>
+
+    <!-- Floating Toast Notification -->
+    <div class="comm-toast-notification" id="commToast" role="alert" aria-live="polite">
+        <i class="fas fa-check-circle"></i>
+        <span id="commToastMsg">Contact details copied to clipboard!</span>
+    </div>
+
+    <!-- ======================================================================
+         3. PROFESSIONAL FOOTER
+         ====================================================================== -->
+    <footer class="ultimate-footer">
+        <div class="container">
+            <div class="footer-main-grid">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="logo-link" style="margin-bottom: 14px; display: inline-flex;">
+                        <div class="brand-emblem-wrap" style="width: 44px; height: 44px;">
+                            <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                        </div>
+                        <div class="brand-text-block">
+                            <span class="logo-text" style="font-size: 1.25rem; color: #FFFFFF;">QASWA</span>
+                            <span class="logo-tagline" style="font-size: 0.65rem; color: #E5B84B;">COLLEGE CLASS UNION</span>
+                        </div>
+                    </a>
+                    <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; line-height: 1.6; margin-top: 10px;">
+                        The official class union representing the sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala, functioning under the IMAD Students' Union.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="committee.html">Committee</a></li>
+                        <li><a href="coordinators.html">Coordinators</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="newspaper.html">PANGTHI Newspaper</a></li>
+                        <li><a href="achievements.html">Achievements</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Us -->
+                <div class="footer-col footer-contact-list">
+                    <h4>Contact Us</h4>
+                    <p>
+                        <i class="fas fa-phone-alt" style="color: #E5B84B;"></i>
+                        <span>+91 98765 43210</span>
+                    </p>
+                    <p>
+                        <i class="far fa-envelope" style="color: #E5B84B;"></i>
+                        <a href="mailto:qaswa13b@gmail.com">qaswa13b@gmail.com</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt" style="color: #E5B84B;"></i>
+                        <span>SFADC Odamala, Kerala, India</span>
+                    </p>
+                </div>
+
+                <!-- Col 4: Follow Us -->
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-row">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/qaswa_union_/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="footer-slogan-script">
+                        Together We Grow...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div>
+                    &copy; 2026 QASWA College Class Union. All Rights Reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="feedback.html">Feedback</a>
+                    <span style="margin: 0 10px; color: rgba(255, 255, 255, 0.3);">|</span>
+                    <a href="union_control_x7z.html">CMS / Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top floating button -->
+    <a href="#main-nav" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QASWA | Official College Class Union – SFADC Odamala</title>
+    <meta name="description" content="Official platform of QASWA – the premier collegiate class union representing sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala. Explore members, leadership, achievements, and events.">
+    
+    <!-- Open Graph & Twitter Meta -->
+    <meta property="og:title" content="QASWA | Official College Class Union – SFADC Odamala">
+    <meta property="og:description" content="Together We Learn. Together We Lead. Rooted in knowledge, unity, and excellence at SFADC Odamala.">
+    <meta property="og:image" content="sfadc_college_campus.jpg">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#071026">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+    <link rel="apple-touch-icon" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="preload" as="image" href="sfadc_college_campus.jpg">
+    <link rel="preload" as="image" href="qaswa_college_bg.jpg">
+    <link rel="preload" as="image" href="qaswa_campus_crest_13.webp">
+    <link rel="preload" as="image" href="qaswa_university_campus.jpg">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="global-search.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body class="qaswa-ultimate-homepage">
+
+    <!-- ======================================================================
+         1. PROFESSIONAL NAVY BLUE & GOLD NAVIGATION BAR
+         ====================================================================== -->
+    <nav class="navbar ultimate-navbar" id="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="brand-emblem-wrap">
+                        <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="logo-text">QASWA</span>
+                        <span class="logo-tagline">COLLEGE CLASS UNION</span>
+                    </div>
+                </a>
+            </div>
+
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn" aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="committee.html">Committee</a></li>
+                <li><a href="coordinators.html">Coordinators</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="announcements.html">Notices</a></li>
+                <li class="mobile-only"><a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a></li>
+            </ul>
+
+            <div class="nav-actions desktop-only">
+                <a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         2. CINEMATIC HERO IMAGE SLIDER
+         ====================================================================== -->
+    <header class="ultimate-hero-slider" id="home">
+        <div class="slider-wrapper">
+            <!-- Slide 1: SFADC Campus 13th Batch Official Crest (User Provided) -->
+            <div class="hero-slide active slide-campus-crest" style="background-image: url('qaswa_campus_crest_13.webp');" data-index="0">
+                <div class="hero-slide-overlay"></div>
+            </div>
+            <!-- Slide 2: Darul Huda Islamic University / SFADC Central Campus -->
+            <div class="hero-slide" style="background-image: url('qaswa_university_campus.jpg'); background-position: center center;" data-index="1">
+                <div class="hero-slide-overlay"></div>
+            </div>
+            <!-- Slide 3: Classroom & Students United -->
+            <div class="hero-slide" style="background-image: url('qaswa_members_banner.jpg');" data-index="2">
+                <div class="hero-slide-overlay"></div>
+            </div>
+        </div>
+
+        <div class="container hero-slider-content">
+            <div class="hero-kicker-script">Welcome to</div>
+            <h1 class="hero-main-title">
+                QASWA COLLEGE<br>
+                CLASS UNION
+            </h1>
+            <div class="hero-slogan-italic">Together We Learn, Together We Lead.</div>
+            <p class="hero-slider-desc">
+                An association of united minds, creating leadership, and excellence through the journey of QASWA.
+            </p>
+            <a href="#about-section" class="btn-slider-explore">
+                <span>Explore QASWA</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- Slider Controls -->
+        <button class="slider-arrow-btn slider-prev-btn" id="sliderPrevBtn" aria-label="Previous Slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-arrow-btn slider-next-btn" id="sliderNextBtn" aria-label="Next Slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="slider-dots-container" id="sliderDotsContainer">
+            <span class="slider-dot active" data-slide="0" aria-label="Slide 1"></span>
+            <span class="slider-dot" data-slide="1" aria-label="Slide 2"></span>
+            <span class="slider-dot" data-slide="2" aria-label="Slide 3"></span>
+        </div>
+
+        <!-- Bottom Gold Wave Curve -->
+        <div class="hero-slider-curve">
+            <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+                <path d="M0,0 C360,55 1080,55 1440,0 L1440,60 L0,60 Z" fill="#FFFFFF"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         3. OUR COMMITTEE & COORDINATORS SHOWCASE
+         ====================================================================== -->
+    <section class="comm-coord-section" id="committee-section">
+        <div class="container">
+            <h2 class="ultimate-section-title decorated">OUR COMMITTEE &amp; COORDINATORS</h2>
+            <div class="comm-coord-grid" id="home-leadership-grid">
+                <!-- Card 1 -->
+                <div class="profile-preview-card">
+                    <div class="profile-img-wrap">
+                        <img src="519.JPG" alt="Riswan P" loading="lazy">
+                    </div>
+                    <div class="profile-card-name">Riswan P</div>
+                    <div><span class="profile-role-pill">President</span></div>
+                </div>
+                <!-- Card 2 -->
+                <div class="profile-preview-card">
+                    <div class="profile-img-wrap">
+                        <img src="515.JPG" alt="Musthafa O" loading="lazy">
+                    </div>
+                    <div class="profile-card-name">Musthafa O</div>
+                    <div><span class="profile-role-pill">General Secretary</span></div>
+                </div>
+                <!-- Card 3 -->
+                <div class="profile-preview-card">
+                    <div class="profile-img-wrap">
+                        <img src="518.JPG" alt="Yahqoob VK" loading="lazy">
+                    </div>
+                    <div class="profile-card-name">Yahqoob VK</div>
+                    <div><span class="profile-role-pill">Treasurer</span></div>
+                </div>
+                <!-- Card 4 -->
+                <div class="profile-preview-card">
+                    <div class="profile-img-wrap">
+                        <img src="483.JPG" alt="Ziyad V" loading="lazy">
+                    </div>
+                    <div class="profile-card-name">Ziyad V</div>
+                    <div><span class="profile-role-pill">Vice President</span></div>
+                </div>
+                <!-- Card 5 -->
+                <div class="profile-preview-card">
+                    <div class="profile-img-wrap">
+                        <img src="470.JPG" alt="Ameen PK" loading="lazy">
+                    </div>
+                    <div class="profile-card-name">Ameen PK</div>
+                    <div><span class="profile-role-pill">Joint Secretary</span></div>
+                </div>
+                <!-- Card 6: View All Card -->
+                <a href="committee.html" class="profile-view-all-card">
+                    <i class="fas fa-users view-all-icon"></i>
+                    <span>View All <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ABOUT QASWA – SFADC COLLEGE PHOTOGRAPH & OFFICIAL TEXT
+         ====================================================================== -->
+    <section class="about-qaswa-section" id="about-section">
+        <div class="container">
+            <div class="about-qaswa-grid">
+                
+                <!-- Left: Real SFADC College Campus Photo -->
+                <div class="about-campus-frame">
+                    <img src="sfadc_college_campus.jpg" alt="Sheikh Fareed Auliya Da'wa College (SFADC), Odamala" loading="lazy">
+                    <div class="about-campus-tag">
+                        <i class="fas fa-landmark"></i>
+                        <span>Sheikh Fareed Auliya Da'wa College (SFADC)</span>
+                    </div>
+                </div>
+
+                <!-- Center: Official Exact Text & Tagline -->
+                <div class="about-qaswa-content">
+                    <h2>ABOUT QASWA</h2>
+                    <p>
+                        QASWA is the official class union representing the sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala, functioning under the college's IMAD Students' Union.
+                    </p>
+                    <p>
+                        Rooted in the values of knowledge, unity, and brotherhood, QASWA aims to promote academic excellence, leadership, creativity, and cultural development among students.
+                    </p>
+                    <p>
+                        QASWA is not just a name; it is the identity of a class united by knowledge, strengthened by brotherhood, and inspired by excellence.
+                    </p>
+                    <div class="about-motto-highlight">
+                        ONE CLASS. ONE IDENTITY. ONE VISION.
+                    </div>
+                    <div>
+                        <a href="members.html" class="btn-know-more">
+                            <span>Know More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Vision, Mission & Objectives Cards -->
+                <div class="vmo-column">
+                    <div class="vmo-card">
+                        <div class="vmo-card-header">
+                            <i class="fas fa-eye vmo-icon"></i>
+                            <h3>Our Vision</h3>
+                        </div>
+                        <p>To nurture responsible, creative and compassionate citizens equipped with wisdom and leadership.</p>
+                    </div>
+
+                    <div class="vmo-card">
+                        <div class="vmo-card-header">
+                            <i class="fas fa-bullseye vmo-icon"></i>
+                            <h3>Our Mission</h3>
+                        </div>
+                        <p>To empower students through education, unity, academic enrichment, and service to society.</p>
+                    </div>
+
+                    <div class="vmo-card">
+                        <div class="vmo-card-header">
+                            <i class="fas fa-gem vmo-icon"></i>
+                            <h3>Our Objectives</h3>
+                        </div>
+                        <p>To encourage leadership, promote talents, foster harmony, and elevate collegiate excellence.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         5. DEPARTMENTS / UNION WINGS
+         ====================================================================== -->
+    <section class="departments-section" id="departments-section">
+        <div class="container">
+            <h2 class="ultimate-section-title light">DEPARTMENTS</h2>
+            <div class="departments-grid">
+                
+                <div class="department-card">
+                    <i class="fas fa-book-open department-icon"></i>
+                    <span class="department-name">Arts &amp;<br>Literature</span>
+                </div>
+
+                <div class="department-card">
+                    <i class="fas fa-atom department-icon"></i>
+                    <span class="department-name">Science &amp;<br>Technology</span>
+                </div>
+
+                <div class="department-card">
+                    <i class="fas fa-trophy department-icon"></i>
+                    <span class="department-name">Sports &amp;<br>Games</span>
+                </div>
+
+                <div class="department-card">
+                    <i class="fas fa-theater-masks department-icon"></i>
+                    <span class="department-name">Cultural<br>Affairs</span>
+                </div>
+
+                <div class="department-card">
+                    <i class="fas fa-camera department-icon"></i>
+                    <span class="department-name">Media &amp;<br>IT</span>
+                </div>
+
+                <div class="department-card">
+                    <i class="fas fa-hands-helping department-icon"></i>
+                    <span class="department-name">Social<br>Service</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         6. ACTIVITIES & EVENTS
+         ====================================================================== -->
+    <section class="activities-events-section" id="events-section">
+        <div class="container">
+            <h2 class="ultimate-section-title decorated">ACTIVITIES &amp; EVENTS</h2>
+            <div class="events-preview-grid" id="home-events-grid">
+                
+                <!-- Event Card 1 -->
+                <div class="event-preview-card">
+                    <div class="event-thumb-wrap">
+                        <img src="https://i.ibb.co/NgVgwwHX/image1.jpg" alt="College Fest 2025" loading="lazy">
+                    </div>
+                    <div class="event-card-body">
+                        <div>
+                            <h3>College Fest 2025</h3>
+                            <div class="event-date-chip"><i class="far fa-calendar-alt"></i> Nov 15, 2025</div>
+                            <p class="event-desc-snip">A celebration of student talents, innovation, and unity across campus.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="event-preview-card">
+                    <div class="event-thumb-wrap">
+                        <img src="https://i.ibb.co/BV8npvgy/Work-8.png" alt="Career Guidance Session" loading="lazy">
+                    </div>
+                    <div class="event-card-body">
+                        <div>
+                            <h3>Career Guidance Session</h3>
+                            <div class="event-date-chip"><i class="far fa-calendar-alt"></i> Nov 10, 2025</div>
+                            <p class="event-desc-snip">Plan. Prepare. Excel. Academic and career orientation for union members.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div class="event-preview-card">
+                    <div class="event-thumb-wrap">
+                        <img src="https://i.ibb.co/6cZ46S1g/VAGAMON.jpg" alt="Green Campus Drive" loading="lazy">
+                    </div>
+                    <div class="event-card-body">
+                        <div>
+                            <h3>Green Campus Drive</h3>
+                            <div class="event-date-chip"><i class="far fa-calendar-alt"></i> Nov 05, 2025</div>
+                            <p class="event-desc-snip">For a greener tomorrow: sustainability initiative by our social wing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 4 -->
+                <div class="event-preview-card">
+                    <div class="event-thumb-wrap">
+                        <img src="https://i.ibb.co/HwJ3BxM/QASWA.png" alt="Sports Meet" loading="lazy">
+                    </div>
+                    <div class="event-card-body">
+                        <div>
+                            <h3>Sports Meet</h3>
+                            <div class="event-date-chip"><i class="far fa-calendar-alt"></i> Oct 28, 2025</div>
+                            <p class="event-desc-snip">Play. Compete. Unite. Annual athletic showdown fostering sportsmanship.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View All Events Card -->
+                <a href="events.html" class="event-view-all-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>View All Events <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         7. LATEST UPDATES & NOTICE BOARD + LATEST ACHIEVEMENTS (2-COLUMN)
+         ====================================================================== -->
+    <section class="updates-achievements-section" id="updates-section">
+        <div class="container">
+            <div class="updates-achievements-grid">
+                
+                <!-- Left Column: Notice Board -->
+                <div class="updates-panel">
+                    <div>
+                        <div class="panel-header">
+                            <i class="fas fa-bullhorn panel-icon"></i>
+                            <span class="panel-title">LATEST UPDATES &amp; NOTICE BOARD</span>
+                        </div>
+                        <div class="notices-list" id="home-notices-list">
+                            <div class="notice-row">
+                                <span class="notice-title-text">College Union General Body Meeting</span>
+                                <span class="notice-date-badge">Nov 10, 2025</span>
+                            </div>
+                            <div class="notice-row">
+                                <span class="notice-title-text">Cultural Fest 2025 – Registrations Open!</span>
+                                <span class="notice-date-badge">Nov 05, 2025</span>
+                            </div>
+                            <div class="notice-row">
+                                <span class="notice-title-text">Important Notice: Examination Schedule</span>
+                                <span class="notice-date-badge">Oct 30, 2025</span>
+                            </div>
+                            <div class="notice-row">
+                                <span class="notice-title-text">Annual Magazine Call for Submissions</span>
+                                <span class="notice-date-badge">Oct 25, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="announcements.html" class="btn-panel-action">
+                        <span>View All Notices</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Right Column: Latest Achievements -->
+                <div class="achievements-panel">
+                    <div>
+                        <div class="panel-header">
+                            <i class="fas fa-trophy panel-icon"></i>
+                            <span class="panel-title">LATEST ACHIEVEMENTS</span>
+                        </div>
+                        <div class="achievement-featured-row" id="home-achievement-featured">
+                            <div class="achievement-thumb-box" id="homeAchThumbTrigger" title="Click to view full image">
+                                <img src="https://i.ibb.co/HwJ3BxM/QASWA.png" alt="Inter College Championship Trophy" id="homeFeaturedAchImg">
+                                <div class="achievement-zoom-badge"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <div class="achievement-meta-body">
+                                <h3 id="homeFeaturedAchTitle">Inter College Cricket Championship</h3>
+                                <p id="homeFeaturedAchDesc">QASWA College team emerged victorious with an outstanding collegiate performance!</p>
+                                <div class="achievement-date-text" id="homeFeaturedAchDate"><i class="far fa-calendar-alt"></i> Oct 28, 2025</div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="achievements.html" class="btn-panel-action">
+                        <span>View All Achievements</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         8. PHOTO GALLERY PREVIEW
+         ====================================================================== -->
+    <section class="photo-gallery-section" id="gallery-section">
+        <div class="container">
+            <h2 class="ultimate-section-title decorated">PHOTO GALLERY</h2>
+            <div class="gallery-preview-grid" id="home-gallery-grid">
+                
+                <!-- Thumb 1 -->
+                <div class="gallery-preview-item" data-full="https://i.ibb.co/NgVgwwHX/image1.jpg" title="Auditorium Colloquium">
+                    <img src="https://i.ibb.co/NgVgwwHX/image1.jpg" alt="Auditorium Colloquium" loading="lazy">
+                    <div class="zoom-icon-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+
+                <!-- Thumb 2: Campus Building -->
+                <div class="gallery-preview-item" data-full="sfadc_college_campus.jpg" title="SFADC College Campus Odamala">
+                    <img src="sfadc_college_campus.jpg" alt="SFADC College Campus Odamala" loading="lazy">
+                    <div class="zoom-icon-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+
+                <!-- Thumb 3 -->
+                <div class="gallery-preview-item" data-full="https://i.ibb.co/BV8npvgy/Work-8.png" title="Classroom Academic Session">
+                    <img src="https://i.ibb.co/BV8npvgy/Work-8.png" alt="Classroom Academic Session" loading="lazy">
+                    <div class="zoom-icon-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+
+                <!-- Thumb 4 -->
+                <div class="gallery-preview-item" data-full="https://i.ibb.co/6cZ46S1g/VAGAMON.jpg" title="Union Tour Vagamon">
+                    <img src="https://i.ibb.co/6cZ46S1g/VAGAMON.jpg" alt="Union Tour Vagamon" loading="lazy">
+                    <div class="zoom-icon-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+
+                <!-- Thumb 5 -->
+                <div class="gallery-preview-item" data-full="qaswa_hero_sunset.jpg" title="Campus Sunset Gathering">
+                    <img src="qaswa_hero_sunset.jpg" alt="Campus Sunset Gathering" loading="lazy">
+                    <div class="zoom-icon-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+
+                <!-- Thumb 6 -->
+                <div class="gallery-preview-item" data-full="qaswa_members_banner.jpg" title="Union Members In Unity">
+                    <img src="qaswa_members_banner.jpg" alt="Union Members In Unity" loading="lazy">
+                    <div class="zoom-icon-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+
+                <!-- View Gallery Button Card -->
+                <a href="gallery.html" class="gallery-view-btn-card">
+                    <i class="fas fa-images"></i>
+                    <span>View Gallery <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         9. LIVE UNION STATISTICS SECTION
+         ====================================================================== -->
+    <section class="live-stats-section" id="stats-section">
+        <div class="container">
+            <div class="live-stats-grid">
+                
+                <div class="live-stat-card">
+                    <i class="fas fa-users live-stat-icon"></i>
+                    <div class="live-stat-val stat-number" id="home-stat-members" data-target="26">26</div>
+                    <div class="live-stat-lbl">Total Members</div>
+                </div>
+
+                <div class="live-stat-card">
+                    <i class="fas fa-user-shield live-stat-icon"></i>
+                    <div class="live-stat-val stat-number" id="home-stat-committee" data-target="4">4</div>
+                    <div class="live-stat-lbl">Committee</div>
+                </div>
+
+                <div class="live-stat-card">
+                    <i class="fas fa-star live-stat-icon"></i>
+                    <div class="live-stat-val stat-number" id="home-stat-coordinators" data-target="8">8</div>
+                    <div class="live-stat-lbl">Coordinators</div>
+                </div>
+
+                <div class="live-stat-card">
+                    <i class="fas fa-trophy live-stat-icon"></i>
+                    <div class="live-stat-val stat-number" id="home-stat-achievements" data-target="15" data-suffix="+">15+</div>
+                    <div class="live-stat-lbl">Achievements</div>
+                </div>
+
+                <div class="live-stat-card">
+                    <i class="fas fa-calendar-check live-stat-icon"></i>
+                    <div class="live-stat-val stat-number" id="home-stat-events" data-target="20" data-suffix="+">20+</div>
+                    <div class="live-stat-lbl">Events</div>
+                </div>
+
+                <div class="live-stat-card">
+                    <i class="fas fa-camera-retro live-stat-icon"></i>
+                    <div class="live-stat-val stat-number" id="home-stat-gallery" data-target="1000" data-suffix="+">1000+</div>
+                    <div class="live-stat-lbl">Memories</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         10. ULTIMATE FOOTER
+         ====================================================================== -->
+    <footer class="ultimate-footer">
+        <div class="container">
+            <div class="footer-main-grid">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="logo-link" style="margin-bottom: 14px; display: inline-flex;">
+                        <div class="brand-emblem-wrap" style="width: 44px; height: 44px;">
+                            <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                        </div>
+                        <div class="brand-text-block">
+                            <span class="logo-text" style="font-size: 1.25rem;">QASWA</span>
+                            <span class="logo-tagline" style="font-size: 0.65rem;">COLLEGE CLASS UNION</span>
+                        </div>
+                    </a>
+                    <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; line-height: 1.6; margin-top: 10px;">
+                        The official class union representing the sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala, functioning under the IMAD Students' Union.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#about-section">About QASWA</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="committee.html">Committee</a></li>
+                        <li><a href="coordinators.html">Coordinators</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="newspaper.html">PANGTHI Newspaper</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Us -->
+                <div class="footer-col footer-contact-list">
+                    <h4>Contact Us</h4>
+                    <p>
+                        <i class="fas fa-phone-alt" style="color: #E5B84B;"></i>
+                        <span>+91 98765 43210</span>
+                    </p>
+                    <p>
+                        <i class="far fa-envelope" style="color: #E5B84B;"></i>
+                        <a href="mailto:qaswa13b@gmail.com">qaswa13b@gmail.com</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt" style="color: #E5B84B;"></i>
+                        <span>SFADC Odamala, Kerala, India</span>
+                    </p>
+                </div>
+
+                <!-- Col 4: Follow Us -->
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-row">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/qaswa_union_/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="footer-slogan-script">
+                        Together We Grow...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar with Feedback and CMS / Admin Portal strictly here -->
+            <div class="footer-bottom-bar">
+                <div>
+                    &copy; 2026 QASWA College Class Union. All Rights Reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="feedback.html">Feedback</a>
+                    <span style="margin: 0 10px; color: rgba(255, 255, 255, 0.3);">|</span>
+                    <a href="union_control_x7z.html">CMS / Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top floating button -->
+    <a href="#home" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- ======================================================================
+         11. FULL-SCREEN IMAGE LIGHTBOX VIEWER
+         ====================================================================== -->
+    <div class="image-lightbox-overlay" id="homeLightboxModal" role="dialog" aria-modal="true" aria-label="Image Lightbox Viewer">
+        <div class="lightbox-dialog">
+            <div class="lightbox-top-bar">
+                <span class="lightbox-counter" id="homeLightboxCounter">1 / 1</span>
+                <div class="lightbox-controls">
+                    <button class="lightbox-btn" id="homeLightboxZoomIn" title="Zoom In" aria-label="Zoom In">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="lightbox-btn" id="homeLightboxZoomOut" title="Zoom Out" aria-label="Zoom Out">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="lightbox-btn" id="homeLightboxClose" title="Close (Esc)" aria-label="Close Lightbox">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <img id="homeLightboxImg" src="" alt="Full-Screen Photo Display">
+
+            <button class="lightbox-nav-arrow lightbox-prev-arrow" id="homeLightboxPrev" aria-label="Previous Image">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav-arrow lightbox-next-arrow" id="homeLightboxNext" aria-label="Next Image">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

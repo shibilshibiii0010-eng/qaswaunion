@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback & Suggestions Desk | QASWA</title>
+    <meta name="description" content="Submit constructive feedback, academic suggestions, or report class union matters directly to the QASWA Secretariat.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="feedback.css">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="global-search.js" defer></script>
+    <script src="feedback.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body class="pro-grid-bg">
+
+    <!-- 1. NAVIGATION -->
+    <nav class="navbar" id="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="brand-emblem-wrap">
+                        <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="logo-text">QASWA</span>
+                        <span class="logo-tagline">College Class Union</span>
+                    </div>
+                </a>
+            </div>
+
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn" aria-label="Toggle Navigation">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="committee.html">Committee</a></li>
+                <li><a href="coordinators.html">Coordinators</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="announcements.html">Notices</a></li>
+                <li class="mobile-only"><a href="join.html" class="btn-signup">Join Union</a></li>
+            </ul>
+
+            <div class="nav-actions desktop-only">
+                <a href="join.html" class="btn-gold btn-signup"><i class="fas fa-user-plus"></i> Join Union</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 2. HERO -->
+    <header class="feedback-hero">
+        <div class="container">
+            <div class="hero-badge-wrap">
+                <span class="gold-star"><i class="fas fa-comments"></i></span>
+                <span class="hero-badge-text">Direct Secretariat Communication</span>
+            </div>
+            <h1 class="hero-title">Official <span class="gold-accent">Feedback Desk</span></h1>
+            <p class="hero-desc">Your thoughts, concerns, and suggestions directly guide executive union policy and semester initiatives.</p>
+        </div>
+    </header>
+
+    <!-- 3. FEEDBACK FORM -->
+    <section class="form-wrapper">
+        <div class="container">
+            <div class="feedback-card">
+                <form action="https://formspree.io/f/maqynjqe" method="POST" id="qaswaFeedback">
+                    <!-- Invisible Spam Honeypot -->
+                    <input type="text" name="_hp_check" id="hp_field" class="honeypot-field" tabindex="-1" autocomplete="off">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="fb-name"><i class="fas fa-user"></i> Full Name *</label>
+                            <input type="text" id="fb-name" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="fb-email"><i class="fas fa-envelope"></i> Email Address *</label>
+                            <input type="email" id="fb-email" name="email" placeholder="student@gmail.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="fb-category"><i class="fas fa-tag"></i> Department / Category *</label>
+                        <select id="fb-category" name="category" required>
+                            <option value="General">General Union Feedback</option>
+                            <option value="Academic">Academic & Syllabus Suggestions</option>
+                            <option value="Events">Event & Tour Proposals</option>
+                            <option value="Issue">Report an Issue or Concern</option>
+                            <option value="Welfare">Student Welfare & Facilities</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fb-message"><i class="fas fa-pen"></i> Message / Details *</label>
+                        <textarea id="fb-message" name="message" rows="5" placeholder="Share your suggestions, requirements, or inquiries with the executive council..." required></textarea>
+                    </div>
+
+                    <button type="submit" id="feedback-submit-btn" class="btn-gold" style="width: 100%; padding: 15px;">
+                        Submit Feedback <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INSTITUTIONAL FOOTER -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col brand-col">
+                    <div class="logo">
+                        <a href="index.html" class="logo-link" style="color:#FFF;">
+                            <div class="brand-emblem-wrap">
+                                <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                            </div>
+                            <div class="brand-text-block">
+                                <span class="logo-text" style="color:#FFF;">QASWA</span>
+                                <span class="logo-tagline">College Class Union</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p>The institutional digital platform for QASWA class union. Your privacy is respected and submitted records are reviewed strictly by the executive administration.</p>
+                    <div class="footer-social-links">
+                        <a href="https://www.instagram.com/qaswa_union_/" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="feedback.html" title="Feedback"><i class="far fa-paper-plane"></i></a>
+                        <a href="union_control_x7z.html" title="Admin Portal (CMS)"><i class="fas fa-shield-alt"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ecosystem</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="members.html">Class Members (26)</a></li>
+                        <li><a href="committee.html">Executive Committee</a></li>
+                        <li><a href="coordinators.html">Coordinators</a></li>
+                        <li><a href="gallery.html">Interactive Gallery</a></li>
+                        <li><a href="achievements.html">Achievements</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Governance</h4>
+                    <ul>
+                        <li><a href="events.html">Events Calendar</a></li>
+                        <li><a href="announcements.html">Notice Board</a></li>
+                        <li><a href="feedback.html"><i class="far fa-comment-dots" style="color:var(--gold-400); font-size:0.75rem;"></i> Feedback Desk</a></li>
+                        <li><a href="join.html">Membership Portal</a></li>
+                        <li><a href="union_control_x7z.html"><i class="fas fa-shield-alt" style="color:var(--gold-400); font-size:0.75rem;"></i> Portal CMS</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-contact-info">
+                    <h4>Confidential Inquiries</h4>
+                    <p><i class="fas fa-shield-alt"></i> Submissions handled securely.</p>
+                    <p><i class="far fa-envelope"></i> <a href="mailto:qaswa13b@gmail.com">qaswa13b@gmail.com</a></p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2021 – 2026 QASWA Official Class Union. All rights reserved.</p>
+                <div class="footer-help">
+                    <a href="feedback.html" class="footer-bottom-link"><i class="far fa-comment-dots"></i> Feedback</a>
+                    <span style="color:var(--slate-600); margin: 0 10px;">•</span>
+                    <a href="union_control_x7z.html" class="footer-bottom-link"><i class="fas fa-shield-alt" style="color:var(--gold-400);"></i> CMS / Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Toast Notification -->
+    <div id="successToast" class="toast-popup" role="status" aria-live="polite">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <div class="toast-text">
+                <h4>Dispatch Successful!</h4>
+                <p>Thank you. Your feedback has been forwarded to the Executive Committee.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to top -->
+    <a href="#" class="scroll-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+</body>
+</html>

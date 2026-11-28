@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANGTHI – Official Student Newspaper | QASWA</title>
+    <meta name="description" content="Read and download PANGTHI, the official student newspaper of the QASWA College Class Union at SFADC Odamala. Campus essays, academic chronicles, and literary journals.">
+
+    <!-- Open Graph & Meta -->
+    <meta property="og:title" content="PANGTHI – Official Student Newspaper | QASWA">
+    <meta property="og:description" content="The voice of QASWA. Student-curated chronicles, literary journals, and campus achievements.">
+    <meta property="og:image" content="sfadc_college_campus.jpg">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#071026">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+    <link rel="apple-touch-icon" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="newspaper.css">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="newspaper.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body class="qaswa-newspaper-page">
+
+    <!-- ======================================================================
+         1. PROFESSIONAL NAVY BLUE & GOLD NAVIGATION BAR
+         ====================================================================== -->
+    <nav class="navbar ultimate-navbar" id="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="brand-emblem-wrap">
+                        <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="logo-text">QASWA</span>
+                        <span class="logo-tagline">COLLEGE CLASS UNION</span>
+                    </div>
+                </a>
+            </div>
+
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn" aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="committee.html">Committee</a></li>
+                <li><a href="coordinators.html">Coordinators</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="announcements.html">Notices</a></li>
+                <li class="mobile-only"><a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a></li>
+            </ul>
+
+            <div class="nav-actions desktop-only">
+                <a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         2. EDITORIAL MASTHEAD & FEATURED LATEST EDITION
+         ====================================================================== -->
+    <section class="newspaper-hero-section">
+        <div class="newspaper-hero-overlay"></div>
+
+        <div class="newspaper-container">
+            
+            <!-- Traditional Newspaper Masthead -->
+            <div class="newspaper-masthead">
+                <div class="masthead-topbar">
+                    <span>ESTD. 2026 • SFADC ODAMALA</span>
+                    <span>OFFICIAL STUDENT CHRONICLE</span>
+                    <span>QASWA PUBLICATIONS DESK</span>
+                </div>
+
+                <h1 class="masthead-brand-title">PANGTHI</h1>
+                <div class="masthead-tagline">The Voice of QASWA • Truth, Wisdom &amp; Unity</div>
+
+                <p class="masthead-mission">
+                    A student-curated chronicle reflecting collegiate intellect, literary expression, student thoughts, and campus milestones of the sixth-year batch at Sheikh Fareed Auliya Da'wa College.
+                </p>
+            </div>
+
+            <!-- Featured Latest Issue Card -->
+            <div class="featured-issue-card">
+                <!-- Cover Column -->
+                <div id="featured-cover-container">
+                    <div class="issue-cover-wrap" onclick="openReaderModal('inaugural-01')">
+                        <span class="issue-cover-ribbon">LATEST EDITION</span>
+                        <img src="https://i.ibb.co/RpStb2cD/HERALD.jpg" alt="PANGTHI Cover" class="issue-cover-img" onerror="this.src='sfadc_college_campus.jpg'">
+                        <div class="issue-cover-hover-btn">
+                            <i class="fas fa-book-open"></i>
+                            <span>Read Digital Paper</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Details Column -->
+                <div id="featured-details-container" class="issue-content-details">
+                    <div class="issue-edition-badge-row">
+                        <span class="issue-edition-pill">Volume 01 • Issue 01</span>
+                        <span class="issue-date-pill"><i class="far fa-calendar-alt"></i> Feb 15, 2026</span>
+                    </div>
+
+                    <h2 class="featured-issue-title">PANGTHI – Voices of Union (Inaugural Campus Edition)</h2>
+
+                    <p class="featured-issue-desc">
+                        Official inaugural edition of the PANGTHI student newspaper covering class union academic milestones, student writings, cultural dialogues, and campus milestones at SFADC Odamala.
+                    </p>
+
+                    <div class="featured-issue-actions">
+                        <button type="button" class="btn-read-issue" onclick="openReaderModal('inaugural-01')">
+                            <i class="fas fa-book-open"></i>
+                            <span>Read Digital Edition</span>
+                        </button>
+                        <a href="#" id="featured-download-btn" target="_blank" download class="btn-download-issue" title="Download Authentic Newspaper Issue">
+                            <i class="fas fa-file-download"></i>
+                            <span>Download Paper</span>
+                        </a>
+                        <a href="gallery.html?folder=pangthi" class="btn-view-gallery-folder">
+                            <i class="fas fa-folder-open"></i>
+                            <span>PANGTHI Photo Vault</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ARCHIVE OF PREVIOUS EDITIONS
+         ====================================================================== -->
+    <section class="newspaper-archive-section">
+        <div class="newspaper-container">
+            
+            <div class="archive-header-row">
+                <div class="archive-title-block">
+                    <h2>Published Editions &amp; Archives</h2>
+                    <p>Browse through previous releases, special festival issues, and seasonal journals.</p>
+                </div>
+
+                <div class="archive-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="archive-search" placeholder="Search archive editions..." aria-label="Search editions">
+                </div>
+            </div>
+
+            <!-- Dynamic Archive Grid -->
+            <div class="newspaper-archive-grid" id="archive-grid-container">
+                <!-- Rendered dynamically by newspaper.js -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="archive-empty-state" style="display: none; text-align: center; padding: 48px 20px;">
+                <i class="fas fa-newspaper" style="font-size: 2.6rem; color: #C6932B; margin-bottom: 12px; display: block;"></i>
+                <h3 style="font-family:'Playfair Display',serif; color:#163E32;">No Editions Found</h3>
+                <p style="color:#55685F;">No published newspaper issues matched your search query.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         4. FULL-SCREEN INTERACTIVE DIGITAL BROADSHEET READER MODAL
+         ====================================================================== -->
+    <div class="newspaper-reader-modal" id="newspaperReaderModal" role="dialog" aria-modal="true" aria-label="PANGTHI Digital Reader">
+        <div class="reader-dialog-box">
+            <div class="reader-dialog-header">
+                <div class="reader-header-left">
+                    <div class="reader-brand-emblem">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div>
+                        <h3 class="reader-header-title" id="reader-issue-title">PANGTHI Digital Broadsheet</h3>
+                        <span class="reader-header-subtitle" id="reader-issue-subtitle">Authentic College Newspaper Archive</span>
+                    </div>
+                </div>
+
+                <div class="reader-header-actions">
+                    <!-- Zoom Toolbar -->
+                    <div class="reader-zoom-toolbar" role="toolbar" aria-label="Zoom Controls">
+                        <button type="button" class="reader-tool-btn" id="btn-reader-zoom-out" onclick="zoomReader(-0.25)" title="Zoom Out (Ctrl -)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="reader-zoom-level" id="reader-zoom-level">100%</span>
+                        <button type="button" class="reader-tool-btn" id="btn-reader-zoom-in" onclick="zoomReader(0.25)" title="Zoom In (Ctrl +)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button type="button" class="reader-tool-btn reader-tool-btn-fit" onclick="resetReaderZoom()" title="Fit to Screen / Reset">
+                            <i class="fas fa-expand-arrows-alt"></i> <span>Fit</span>
+                        </button>
+                    </div>
+
+                    <!-- Direct Download Button -->
+                    <a href="#" id="reader-direct-download" target="_blank" download class="reader-action-btn" title="Download Authentic Newspaper">
+                        <i class="fas fa-download"></i> <span>Download Paper</span>
+                    </a>
+
+                    <!-- Close Button -->
+                    <button class="reader-close-btn" onclick="closeReaderModal()" aria-label="Close reader" title="Close Reader (Esc)">&times;</button>
+                </div>
+            </div>
+
+            <!-- Broadsheet Viewport Body with Pan & Zoom -->
+            <div class="reader-dialog-body" id="reader-dialog-body">
+                <div class="reader-broadsheet-viewport" id="reader-viewport">
+                    <div class="reader-canvas-wrapper" id="reader-canvas-wrapper">
+                        <img id="reader-newspaper-img" src="" alt="PANGTHI Broadsheet" class="reader-newspaper-img" draggable="false" />
+                    </div>
+                </div>
+
+                <!-- Subtle Help Overlay Bar -->
+                <div class="reader-bottom-statusbar">
+                    <span class="reader-status-text"><i class="fas fa-hand-paper"></i> Click and drag to pan • Scroll or use +/- to zoom</span>
+                    <button type="button" class="btn-status-reset" onclick="resetReaderZoom()">Reset View</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         5. PROFESSIONAL FOOTER
+         ====================================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="logo-link" style="margin-bottom: 14px; display: inline-flex;">
+                        <div class="brand-emblem-wrap" style="width: 44px; height: 44px;">
+                            <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                        </div>
+                        <div class="brand-text-block">
+                            <span class="logo-text" style="font-size: 1.25rem;">QASWA</span>
+                            <span class="logo-tagline" style="font-size: 0.65rem;">COLLEGE CLASS UNION</span>
+                        </div>
+                    </a>
+                    <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; line-height: 1.6; margin-top: 10px;">
+                        The official class union representing the sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala, functioning under the IMAD Students' Union.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="committee.html">Committee</a></li>
+                        <li><a href="coordinators.html">Coordinators</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="newspaper.html">PANGTHI Newspaper</a></li>
+                        <li><a href="achievements.html">Achievements</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Us -->
+                <div class="footer-col footer-contact-list">
+                    <h4>Contact Us</h4>
+                    <p>
+                        <i class="fas fa-phone-alt" style="color: #E5B84B;"></i>
+                        <span>+91 98765 43210</span>
+                    </p>
+                    <p>
+                        <i class="far fa-envelope" style="color: #E5B84B;"></i>
+                        <a href="mailto:qaswa13b@gmail.com">qaswa13b@gmail.com</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt" style="color: #E5B84B;"></i>
+                        <span>SFADC Odamala, Kerala, India</span>
+                    </p>
+                </div>
+
+                <!-- Col 4: Follow Us -->
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-row">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/qaswa_union_/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="footer-slogan-script">
+                        Together We Grow...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div>
+                    &copy; 2026 QASWA College Class Union. All Rights Reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="feedback.html">Feedback</a>
+                    <span style="margin: 0 10px; color: rgba(255, 255, 255, 0.3);">|</span>
+                    <a href="union_control_x7z.html">CMS / Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top floating button -->
+    <a href="#main-nav" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+</body>
+</html>

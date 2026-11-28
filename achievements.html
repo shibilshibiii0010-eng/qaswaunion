@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Union Honors & Achievements | QASWA Hall of Fame</title>
+    <meta name="description" content="Explore collegiate championships, arts fest honors, academic accolades, and state recognitions earned by QASWA and its students.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="preload" as="image" href="sfadc_college_campus.jpg">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="global-search.js" defer></script>
+    <script src="achievements.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body class="achievements-page">
+
+    <!-- ======================================================================
+         1. PROFESSIONAL NAVY BLUE & GOLD NAVIGATION BAR
+         ====================================================================== -->
+    <nav class="navbar ultimate-navbar" id="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="brand-emblem-wrap">
+                        <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="logo-text">QASWA</span>
+                        <span class="logo-tagline">COLLEGE CLASS UNION</span>
+                    </div>
+                </a>
+            </div>
+
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn" aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="committee.html">Committee</a></li>
+                <li><a href="coordinators.html">Coordinators</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="achievements.html" class="active">Achievements</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="announcements.html">Notices</a></li>
+                <li class="mobile-only"><a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a></li>
+            </ul>
+
+            <div class="nav-actions desktop-only">
+                <a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         2. QASWA ACHIEVEMENTS DIRECTORY SECTION (FULL-PAGE CAMPUS BG)
+         ====================================================================== -->
+    <section class="qaswa-campus-page-section" id="achievements-section">
+        <!-- Soft, Blurred, Warm Cream and Golden Overlay -->
+        <div class="campus-bg-overlay"></div>
+
+        <!-- Ambient Greenery Vignette Corner Accents -->
+        <div class="campus-greenery-accent-top-left"></div>
+        <div class="campus-greenery-accent-top-right"></div>
+        <div class="campus-greenery-accent-bottom-left"></div>
+        <div class="campus-greenery-accent-bottom-right"></div>
+
+        <div class="campus-inner-container">
+            
+            <!-- Hero Heading: Union Achievements -->
+            <header class="comm-hero">
+                <div class="container">
+                    <div class="hero-badge-wrap">
+                        <span class="gold-star"><i class="fas fa-trophy"></i></span>
+                        <span class="hero-badge-text">Collegiate Hall of Fame</span>
+                    </div>
+                    <h1 class="hero-title">Union <span class="gold-accent">Achievements</span></h1>
+                    <p class="hero-subtitle">Honoring competitive triumphs, artistic masteries, athletic championships, and institutional citations earned by QASWA delegates.</p>
+                </div>
+            </header>
+
+            <!-- Main Achievements Interaction -->
+            <main>
+                <!-- Featured Top Banner -->
+                <div id="featured-achievement-banner" class="achievement-featured-banner">
+                    <!-- Populated dynamically by achievements.js -->
+                </div>
+
+                <!-- Search & Category Filters (Admin controls separated from public UI) -->
+                <div class="comm-toolbar public-admin-control" data-admin-control="true" style="display: none !important;">
+                    <div class="comm-search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="ach-search-input" class="comm-search-input" placeholder="Search achievements by honor title, winner student/team, or award citation...">
+                    </div>
+
+                    <div class="tenure-filter-bar">
+                        <button class="ach-filter-btn tenure-btn active" data-cat="all"><i class="fas fa-trophy"></i> All Honors (<span id="count-ach-all">9</span>)</button>
+                        <button class="ach-filter-btn tenure-btn" data-cat="Academic"><i class="fas fa-graduation-cap"></i> Academic</button>
+                        <button class="ach-filter-btn tenure-btn" data-cat="Arts"><i class="fas fa-palette"></i> Arts &amp; Cultural</button>
+                        <button class="ach-filter-btn tenure-btn" data-cat="Sports"><i class="fas fa-medal"></i> Sports</button>
+                        <button class="ach-filter-btn tenure-btn" data-cat="Competition"><i class="fas fa-award"></i> Competition Winners</button>
+                        <button class="ach-filter-btn tenure-btn" data-cat="Individual"><i class="fas fa-user-graduate"></i> Individual</button>
+                        <button class="ach-filter-btn tenure-btn" data-cat="Group"><i class="fas fa-users"></i> Group</button>
+                        <button class="ach-filter-btn tenure-btn" data-cat="Awards"><i class="fas fa-certificate"></i> Awards &amp; Recognitions</button>
+                        <button class="ach-filter-btn tenure-btn" data-cat="Special"><i class="fas fa-star"></i> Special Achievements</button>
+                    </div>
+                </div>
+
+                <!-- Achievements Grid -->
+                <section style="margin-bottom: 20px;">
+                    <div class="achievements-grid" id="achievements-grid">
+                        <!-- Populated dynamically by achievements.js -->
+                    </div>
+                </section>
+            </main>
+
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PROFESSIONAL INSTITUTIONAL FOOTER
+         ====================================================================== -->
+    <footer class="ultimate-footer">
+        <div class="container">
+            <div class="footer-main-grid">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="logo-link" style="margin-bottom: 14px; display: inline-flex;">
+                        <div class="brand-emblem-wrap" style="width: 44px; height: 44px;">
+                            <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                        </div>
+                        <div class="brand-text-block">
+                            <span class="logo-text" style="font-size: 1.25rem; color: #FFFFFF;">QASWA</span>
+                            <span class="logo-tagline" style="font-size: 0.65rem; color: #E5B84B;">COLLEGE CLASS UNION</span>
+                        </div>
+                    </a>
+                    <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; line-height: 1.6; margin-top: 10px;">
+                        The official class union representing the sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala, functioning under the IMAD Students' Union.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="committee.html">Committee</a></li>
+                        <li><a href="coordinators.html">Coordinators</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="newspaper.html">PANGTHI Newspaper</a></li>
+                        <li><a href="achievements.html">Achievements</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Us -->
+                <div class="footer-col footer-contact-list">
+                    <h4>Contact Us</h4>
+                    <p>
+                        <i class="fas fa-phone-alt" style="color: #E5B84B;"></i>
+                        <span>+91 98765 43210</span>
+                    </p>
+                    <p>
+                        <i class="far fa-envelope" style="color: #E5B84B;"></i>
+                        <a href="mailto:qaswa13b@gmail.com">qaswa13b@gmail.com</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt" style="color: #E5B84B;"></i>
+                        <span>SFADC Odamala, Kerala, India</span>
+                    </p>
+                </div>
+
+                <!-- Col 4: Follow Us -->
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-row">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/qaswa_union_/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="footer-slogan-script">
+                        Together We Grow...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div>
+                    &copy; 2026 QASWA College Class Union. All Rights Reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="feedback.html">Feedback</a>
+                    <span style="margin: 0 10px; color: rgba(255, 255, 255, 0.3);">|</span>
+                    <a href="union_control_x7z.html">CMS / Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <a href="#" class="scroll-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Certificate Preview Modal -->
+    <div id="certificate-modal" class="global-search-overlay" style="display:none;" role="dialog" aria-modal="true">
+        <div class="global-search-box" style="max-width:760px; padding:0; overflow:hidden; background:#0A1224; border:1px solid var(--gold-border);">
+            <div style="padding:16px 24px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.03);">
+                <div>
+                    <h3 id="cert-modal-title" style="color:#FFF; font-size:1.15rem; font-weight:700; margin:0;">Official Collegiate Certificate</h3>
+                    <div style="font-size:0.8rem; color:var(--gold-400); margin-top:2px;"><i class="fas fa-shield-alt"></i> Verified QASWA Union Honor</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <a id="cert-download-link" href="#" target="_blank" download class="btn-gold" style="padding:6px 14px; font-size:0.82rem; text-decoration:none;">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                    <button onclick="closeCertificateModal()" style="background:none; border:none; color:#FFF; font-size:1.5rem; cursor:pointer; padding:0 8px;">&times;</button>
+                </div>
+            </div>
+            <div style="padding:24px; text-align:center; max-height:75vh; overflow-y:auto; display:flex; justify-content:center; align-items:center;">
+                <img id="cert-modal-img" src="" alt="Certificate" style="max-width:100%; max-height:68vh; object-fit:contain; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+                <iframe id="cert-modal-iframe" src="" style="width:100%; height:68vh; border:none; display:none;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. FULLSCREEN ACHIEVEMENTS IMAGE VIEWER -->
+    <div id="ach-viewer-overlay" class="ach-viewer-overlay" role="dialog" aria-modal="true" aria-label="Achievements Full-Screen Image Viewer">
+        <!-- Top Controls Toolbar -->
+        <div class="ach-viewer-topbar" onclick="event.stopPropagation()">
+            <div class="ach-viewer-info">
+                <span class="ach-viewer-counter" id="ach-viewer-counter">1 / 1</span>
+                <span class="ach-viewer-badge" id="ach-viewer-badge">HONOR</span>
+            </div>
+            
+            <div class="ach-viewer-actions">
+                <button class="ach-viewer-btn" id="ach-btn-zoom-in" onclick="zoomInAchievementImage()" title="Zoom In (+)" aria-label="Zoom In"><i class="fas fa-search-plus"></i></button>
+                <button class="ach-viewer-btn" id="ach-btn-zoom-out" onclick="zoomOutAchievementImage()" title="Zoom Out (-)" aria-label="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                <button class="ach-viewer-btn" id="ach-btn-zoom-reset" onclick="resetAchievementZoom()" title="Reset Zoom (1:1)" aria-label="Reset Zoom"><i class="fas fa-undo"></i></button>
+                <button class="ach-viewer-btn" id="ach-btn-fullscreen" onclick="toggleAchievementFullscreen()" title="Toggle Fullscreen" aria-label="Toggle Fullscreen"><i class="fas fa-expand"></i></button>
+                <a id="ach-btn-download" class="ach-viewer-btn" download target="_blank" title="Download High-Res" aria-label="Download Image"><i class="fas fa-download"></i></a>
+                <button class="ach-viewer-btn ach-close-btn" id="ach-btn-close" onclick="closeAchievementViewer()" title="Close Viewer (Esc)" aria-label="Close Viewer"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <!-- Main Viewing Stage -->
+        <div class="ach-viewer-stage" id="ach-viewer-stage" onclick="handleStageClick(event)">
+            <button class="ach-viewer-nav ach-nav-prev" id="ach-btn-prev" onclick="prevAchievementImage(event)" aria-label="Previous Photograph" title="Previous (Left Arrow)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="ach-viewer-viewport" id="ach-viewer-viewport" onclick="event.stopPropagation()">
+                <!-- Loading Spinner -->
+                <div class="ach-viewer-spinner" id="ach-viewer-spinner">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                    <span>Loading Photograph...</span>
+                </div>
+
+                <!-- Error Fallback -->
+                <div class="ach-viewer-error" id="ach-viewer-error" style="display:none;">
+                    <i class="fas fa-image"></i>
+                    <p>Unable to load high-resolution photograph.</p>
+                </div>
+
+                <div class="ach-viewer-img-container" id="ach-viewer-img-container">
+                    <img id="ach-viewer-img" class="ach-viewer-img" src="" alt="Achievement Full-Screen View" draggable="false">
+                </div>
+            </div>
+
+            <button class="ach-viewer-nav ach-nav-next" id="ach-btn-next" onclick="nextAchievementImage(event)" aria-label="Next Photograph" title="Next (Right Arrow)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Bottom Caption Bar -->
+        <div class="ach-viewer-bottombar" id="ach-viewer-bottombar" onclick="event.stopPropagation()">
+            <div class="ach-viewer-details">
+                <h3 class="ach-viewer-title" id="ach-viewer-title">Achievement Honor Title</h3>
+                <div class="ach-viewer-subline">
+                    <span id="ach-viewer-award"><i class="fas fa-trophy"></i> Citation</span>
+                    <span class="ach-viewer-dot">•</span>
+                    <span id="ach-viewer-student"><i class="fas fa-users"></i> Recipient</span>
+                    <span class="ach-viewer-dot">•</span>
+                    <span id="ach-viewer-date"><i class="far fa-calendar-alt"></i> Year</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Coordinators – Class Teachers & Leaders | QASWA</title>
+    <meta name="description" content="Meet the dedicated class teachers and portfolio coordinators of QASWA. Guiding academic excellence, student leadership, and collegiate brotherhood at SFADC Odamala.">
+    
+    <!-- Open Graph & Meta -->
+    <meta property="og:title" content="Our Coordinators – Class Teachers & Leaders | QASWA">
+    <meta property="og:description" content="Meet the mentors and student leaders coordinating our union activities at SFADC Odamala.">
+    <meta property="og:image" content="sfadc_college_campus.jpg">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#071026">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+    <link rel="apple-touch-icon" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="coordinators.css">
+    <link rel="preload" as="image" href="sfadc_college_campus.jpg">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="global-search.js" defer></script>
+    <script src="coordinators.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body class="qaswa-coordinators-page">
+
+    <!-- ======================================================================
+         1. PROFESSIONAL NAVY BLUE & GOLD NAVIGATION BAR
+         ====================================================================== -->
+    <nav class="navbar ultimate-navbar" id="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="brand-emblem-wrap">
+                        <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="logo-text">QASWA</span>
+                        <span class="logo-tagline">COLLEGE CLASS UNION</span>
+                    </div>
+                </a>
+            </div>
+
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn" aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="committee.html">Committee</a></li>
+                <li><a href="coordinators.html" class="active">Coordinators</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="announcements.html">Notices</a></li>
+                <li class="mobile-only"><a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a></li>
+            </ul>
+
+            <div class="nav-actions desktop-only">
+                <a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         2. OUR COORDINATORS SECTION
+         Matches Reference: media_1795503912964_cba621f4.jpg
+         ====================================================================== -->
+    <section class="qaswa-coordinators-directory-section" id="coordinators-section">
+        <!-- Soft, Blurred, Warm Cream and Golden Overlay -->
+        <div class="coordinators-bg-overlay"></div>
+
+        <!-- Subtle Greenery Corner Accents -->
+        <div class="coordinators-greenery-accent"></div>
+        <div class="coordinators-greenery-accent-right"></div>
+
+        <div class="coordinators-inner-container">
+            
+            <!-- Heading: Our Coordinators -->
+            <div class="coordinators-heading-wrap">
+                <div class="coordinators-heading-decorative">
+                    <span class="heading-gold-line"></span>
+                    <h1 class="our-coordinators-title">
+                        <span class="title-our">Our</span> <span class="title-coordinators">Coordinators</span>
+                    </h1>
+                    <span class="heading-gold-line"></span>
+                </div>
+                <p class="coordinators-heading-subtitle">CLASS TEACHERS &amp; PORTFOLIO COORDINATORS</p>
+            </div>
+
+            <!-- 4-Column Coordinators Grid -->
+            <div class="coordinators-grid-4col" id="coordinators-grid">
+                
+                <!-- Card 1: Iqbal Hudawi -->
+                <div class="qaswa-coord-card show">
+                    <div class="coord-badge-wrap">
+                        <span class="coord-top-badge">CLASS TEACHERS</span>
+                    </div>
+                    <div class="coord-photo-wrap">
+                        <img src="https://i.ibb.co/BVy5jP65/iqbalusthad.webp" alt="Iqbal Hudawi" loading="lazy">
+                    </div>
+                    <div class="coord-card-content">
+                        <h3 class="coord-name">Iqbal Hudawi</h3>
+                        <div class="coord-designation">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Academic Affairs</span>
+                        </div>
+                        <div class="coord-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Malappuram, Kerala</span>
+                        </div>
+                        <p class="coord-quote">„A good teacher is a torchbearer, but a great teacher is a catalyst for change. As a teacher, may Change. As a teacher, may nurture minds, inspire hearts, and build a better tomorrow.“</p>
+                        <div class="coord-actions">
+                            <a href="mailto:iqbal.qaswa@gmail.com" class="coord-action-btn email-btn" title="Email Iqbal Hudawi" aria-label="Email Iqbal Hudawi">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <button type="button" class="coord-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCoordinatorDetails('Iqbal%20Hudawi', 'Academic%20Affairs', 'iqbal.qaswa%40gmail.com', 'Malappuram%2C%20Kerala')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Jaleel Hamdan Hudawi -->
+                <div class="qaswa-coord-card show">
+                    <div class="coord-badge-wrap">
+                        <span class="coord-top-badge">CLASS TEACHERS</span>
+                    </div>
+                    <div class="coord-photo-wrap">
+                        <img src="https://i.ibb.co/DDTWnLkd/Thoughtful-Portrait-in-Bamboo-Green.webp" alt="Jaleel Hamdan Hudawi" loading="lazy">
+                    </div>
+                    <div class="coord-card-content">
+                        <h3 class="coord-name">Jaleel Hamdan Hudawi</h3>
+                        <div class="coord-designation">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Academic Affairs</span>
+                        </div>
+                        <div class="coord-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Malappuram, Kerala</span>
+                        </div>
+                        <p class="coord-quote">„A good teacher is a torchbearer, but a great teacher is a catalyst for change. As a teacher, may Change. As a teacher, may nurture minds, inspire hearts, and build a better tomorrow.“</p>
+                        <div class="coord-actions">
+                            <a href="mailto:jaleelhudawi@gmail.com" class="coord-action-btn email-btn" title="Email Jaleel Hamdan Hudawi" aria-label="Email Jaleel Hamdan Hudawi">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <button type="button" class="coord-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCoordinatorDetails('Jaleel%20Hamdan%20Hudawi', 'Academic%20Affairs', 'jaleelhudawi%40gmail.com', 'Malappuram%2C%20Kerala')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Shuhaib Hudawi -->
+                <div class="qaswa-coord-card show">
+                    <div class="coord-badge-wrap">
+                        <span class="coord-top-badge">CLASS TEACHERS</span>
+                    </div>
+                    <div class="coord-photo-wrap">
+                        <img src="https://i.ibb.co/RTLXTch2/Man-Leaning-on-Balcony-Edge.webp" alt="Shuhaib Hudawi" loading="lazy">
+                    </div>
+                    <div class="coord-card-content">
+                        <h3 class="coord-name">Shuhaib Hudawi</h3>
+                        <div class="coord-designation">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Academic Affairs</span>
+                        </div>
+                        <div class="coord-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Palakkad, Kerala</span>
+                        </div>
+                        <p class="coord-quote">„A good teacher is a torchbearer, but a great teacher is a catalyst for change. As a teacher, may Change. As a teacher, may nurture minds, inspire hearts, and build a better tomorrow.“</p>
+                        <div class="coord-actions">
+                            <a href="mailto:shuaibhudawi@gmail.com" class="coord-action-btn email-btn" title="Email Shuhaib Hudawi" aria-label="Email Shuhaib Hudawi">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <button type="button" class="coord-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCoordinatorDetails('Shuhaib%20Hudawi', 'Academic%20Affairs', 'shuaibhudawi%40gmail.com', 'Palakkad%2C%20Kerala')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Anas Hudawi -->
+                <div class="qaswa-coord-card show">
+                    <div class="coord-badge-wrap">
+                        <span class="coord-top-badge">CLASS TEACHERS</span>
+                    </div>
+                    <div class="coord-photo-wrap">
+                        <img src="https://i.ibb.co/nM9cVb3r/Chat-GPT-Image-Nov-12-2026-10-31-27-AM.webp" alt="Anas Hudawi" loading="lazy" onerror="this.style.display='none';">
+                    </div>
+                    <div class="coord-card-content">
+                        <h3 class="coord-name">Anas Hudawi</h3>
+                        <div class="coord-designation">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Academic Affairs</span>
+                        </div>
+                        <div class="coord-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Malappuram, Kerala</span>
+                        </div>
+                        <p class="coord-quote">„A good teacher is a torchbearer, but a great teacher is a catalyst for change. As a teacher, may Change. As a teacher, may nurture minds, inspire hearts, and build a better tomorrow.“</p>
+                        <div class="coord-actions">
+                            <a href="mailto:anashudawi.qaswa@gmail.com" class="coord-action-btn email-btn" title="Email Anas Hudawi" aria-label="Email Anas Hudawi">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <button type="button" class="coord-action-btn copy-btn" title="Copy Contact Details" aria-label="Copy Details" onclick="copyCoordinatorDetails('Anas%20Hudawi', 'Academic%20Affairs', 'anashudawi.qaswa%40gmail.com', 'Malappuram%2C%20Kerala')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ULTIMATE FOOTER
+         ====================================================================== -->
+    <footer class="ultimate-footer">
+        <div class="container">
+            <div class="footer-main-grid">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="logo-link" style="margin-bottom: 14px; display: inline-flex;">
+                        <div class="brand-emblem-wrap" style="width: 44px; height: 44px;">
+                            <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                        </div>
+                        <div class="brand-text-block">
+                            <span class="logo-text" style="font-size: 1.25rem;">QASWA</span>
+                            <span class="logo-tagline" style="font-size: 0.65rem;">COLLEGE CLASS UNION</span>
+                        </div>
+                    </a>
+                    <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; line-height: 1.6; margin-top: 10px;">
+                        The official class union representing the sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala, functioning under the IMAD Students' Union.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="members.html">Members</a></li>
+                        <li><a href="committee.html">Committee</a></li>
+                        <li><a href="coordinators.html">Coordinators</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="achievements.html">Achievements</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Us -->
+                <div class="footer-col footer-contact-list">
+                    <h4>Contact Us</h4>
+                    <p>
+                        <i class="fas fa-phone-alt" style="color: #E5B84B;"></i>
+                        <span>+91 98765 43210</span>
+                    </p>
+                    <p>
+                        <i class="far fa-envelope" style="color: #E5B84B;"></i>
+                        <a href="mailto:qaswa13b@gmail.com">qaswa13b@gmail.com</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt" style="color: #E5B84B;"></i>
+                        <span>SFADC Odamala, Kerala, India</span>
+                    </p>
+                </div>
+
+                <!-- Col 4: Follow Us -->
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-row">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/qaswa_union_/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="footer-slogan-script">
+                        Together We Grow...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div>
+                    &copy; 2026 QASWA College Class Union. All Rights Reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="feedback.html">Feedback</a>
+                    <span style="margin: 0 10px; color: rgba(255, 255, 255, 0.3);">|</span>
+                    <a href="union_control_x7z.html">CMS / Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top floating button -->
+    <a href="#main-nav" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+</body>
+</html>

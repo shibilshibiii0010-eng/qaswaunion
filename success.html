@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Received | QASWA Official Union</title>
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            background-color: var(--surface-bg);
+            background-image: 
+                radial-gradient(rgba(10, 18, 36, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 0%, rgba(248, 249, 250, 1) 100%);
+            background-size: 28px 28px, 100% 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 24px;
+        }
+        .success-card {
+            background: #FFFFFF;
+            padding: 56px 44px;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--slate-200);
+            position: relative;
+        }
+        .icon-circle {
+            width: 84px;
+            height: 84px;
+            background: var(--gold-soft);
+            color: var(--gold-500);
+            border: 2px solid var(--gold-border);
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-bottom: 12px;
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+        p {
+            color: var(--slate-600);
+            line-height: 1.65;
+            margin-bottom: 32px;
+            font-size: 0.96rem;
+        }
+        .btn-home {
+            background: var(--navy-900);
+            color: #FFFFFF;
+            padding: 14px 36px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-fast);
+            border: 1px solid var(--navy-800);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-home:hover {
+            background: var(--gold-500);
+            color: var(--navy-950);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+    </style>
+</head>
+<body>
+    <div class="success-card">
+        <div class="icon-circle"><i class="fas fa-check"></i></div>
+        <h1>Application Dispatched!</h1>
+        <p>Your membership application has been received into the QASWA Secretariat registry. The executive administration will review your credentials shortly.</p>
+        <a href="index.html" class="btn-home"><i class="fas fa-home"></i> Return To Portal Home</a>
+    </div>
+
+    <script>
+        localStorage.setItem('userStatus', 'joined');
+    </script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Class Union – Members Directory | QASWA</title>
+    <meta name="description" content="Meet the 26 strong minds of QASWA class union. Official class member roster, district representations, and executive portfolio allocations at SFADC Odamala.">
+    
+    <!-- Open Graph & Meta -->
+    <meta property="og:title" content="Our Class Union – Members Directory | QASWA">
+    <meta property="og:description" content="Together We Grow, Together We Remain. The 26 united members of QASWA college class union.">
+    <meta property="og:image" content="sfadc_college_campus.jpg">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#071026">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+    <link rel="apple-touch-icon" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="members.css">
+    <link rel="preload" as="image" href="sfadc_college_campus.jpg">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="global-search.js" defer></script>
+    <script src="members.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body class="qaswa-members-page">
+
+    <!-- ======================================================================
+         1. PROFESSIONAL NAVY BLUE & GOLD NAVIGATION BAR
+         ====================================================================== -->
+    <nav class="navbar ultimate-navbar" id="main-nav">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="brand-emblem-wrap">
+                        <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="logo-text">QASWA</span>
+                        <span class="logo-tagline">COLLEGE CLASS UNION</span>
+                    </div>
+                </a>
+            </div>
+
+            <input type="checkbox" id="check">
+            <label for="check" class="checkbtn" aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="members.html" class="active">Members</a></li>
+                <li><a href="committee.html">Committee</a></li>
+                <li><a href="coordinators.html">Coordinators</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="announcements.html">Notices</a></li>
+                <li class="mobile-only"><a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a></li>
+            </ul>
+
+            <div class="nav-actions desktop-only">
+                <a href="join.html" class="btn-signup"><i class="fas fa-user-friends"></i> Join Union</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         2. OUR CLASS UNION – MEMBERS DIRECTORY SECTION
+         Matches Reference: media_1795503335320_6ddedf86.jpg
+         ====================================================================== -->
+    <section class="qaswa-members-directory-section" id="members-section">
+        <!-- Soft, Blurred, Warm Cream and Golden Overlay -->
+        <div class="members-bg-overlay"></div>
+
+        <div class="members-inner-container">
+            
+            <!-- Heading: Our Class Union -->
+            <div class="members-heading-wrap">
+                <div class="members-heading-decorative">
+                    <span class="heading-gold-line"></span>
+                    <h1 class="our-class-union-title">
+                        <span class="title-our">Our</span> <span class="title-class-union">Class Union</span>
+                    </h1>
+                    <span class="heading-gold-line"></span>
+                </div>
+                <p class="members-heading-subtitle">TOGETHER WE GROW, TOGETHER WE REMAIN</p>
+            </div>
+
+            <!-- Search Bar & Filters -->
+            <div class="members-controls-wrap">
+                <div class="members-search-pill">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="members-search" class="members-search-input" placeholder="Search members by name, roll number, or district..." aria-label="Search members by name, roll number, or district">
+                </div>
+
+                <div class="members-filter-pills" id="members-filter-bar">
+                    <button class="member-filter-pill active" data-district="all">
+                        <i class="fas fa-users"></i>
+                        <span>All Members</span>
+                        <span class="pill-count-badge" id="count-mem-all">26</span>
+                    </button>
+                    <button class="member-filter-pill" data-district="malappuram">
+                        <span>Malappuram</span>
+                        <span class="pill-count-badge" id="count-mem-mlp">18</span>
+                    </button>
+                    <button class="member-filter-pill" data-district="palakkad">
+                        <span>Palakkad</span>
+                        <span class="pill-count-badge" id="count-mem-pkd">8</span>
+                    </button>
+                    <button class="member-filter-pill" data-district="executive">
+                        <span>Executive Cabinet</span>
+                        <span class="pill-count-badge" id="count-mem-exec">12</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4-Column Member Cards Grid (Populated & Synced via members.js) -->
+            <div class="members-grid-4col" id="members-grid">
+                <!-- Fallback static preview for initial render before JS hydration -->
+                <div class="qaswa-member-card show">
+                    <div class="member-avatar-wrap">
+                        <img src="497.JPG" alt="Aseem" loading="lazy">
+                    </div>
+                    <div class="member-card-body">
+                        <h3 class="member-card-name">Aseem</h3>
+                        <div class="member-card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Malappuram, Kerala</span>
+                        </div>
+                        <div class="member-card-tags">
+                            <span class="member-role-badge">TREASURER</span>
+                            <span class="member-roll-num">497</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qaswa-member-card show">
+                    <div class="member-avatar-wrap">
+                        <img src="509.JPG" alt="Hisham" loading="lazy">
+                    </div>
+                    <div class="member-card-body">
+                        <h3 class="member-card-name">Hisham</h3>
+                        <div class="member-card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Malappuram, Kerala</span>
+                        </div>
+                        <div class="member-card-tags">
+                            <span class="member-role-badge">MEMBER</span>
+                            <span class="member-roll-num">509</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qaswa-member-card show">
+                    <div class="member-avatar-wrap">
+                        <img src="521.JPG" alt="Umarshan" loading="lazy">
+                    </div>
+                    <div class="member-card-body">
+                        <h3 class="member-card-name">Umarshan</h3>
+                        <div class="member-card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Malappuram, Kerala</span>
+                        </div>
+                        <div class="member-card-tags">
+                            <span class="member-role-badge">MEMBER</span>
+                            <span class="member-roll-num">521</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qaswa-member-card show">
+                    <div class="member-avatar-wrap">
+                        <img src="511.JPG" alt="Ahdhal" loading="lazy">
+                    </div>
+                    <div class="member-card-body">
+                        <h3 class="member-card-name">Ahdhal</h3>
+                        <div class="member-card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Palakkad, Kerala</span>
+                        </div>
+                        <div class="member-card-tags">
+                            <span class="member-role-badge">EXECUTIVE</span>
+                            <span class="member-roll-num">511</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ULTIMATE FOOTER
+         ====================================================================== -->
+    <footer class="ultimate-footer">
+        <div class="container">
+            <div class="footer-main-grid">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="logo-link" style="margin-bottom: 14px; display: inline-flex;">
+                        <div class="brand-emblem-wrap" style="width: 44px; height: 44px;">
+                            <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                        </div>
+                        <div class="brand-text-block">
+                            <span class="logo-text" style="font-size: 1.25rem;">QASWA</span>
+                            <span class="logo-tagline" style="font-size: 0.65rem;">COLLEGE CLASS UNION</span>
+                        </div>
+                    </a>
+                    <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; line-height: 1.6; margin-top: 10px;">
+                        The official class union representing the sixth-year students of Sheikh Fareed Auliya Da'wa College (SFADC), Odamala, functioning under the IMAD Students' Union.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="members.html">Members (26)</a></li>
+                        <li><a href="committee.html">Committee</a></li>
+                        <li><a href="coordinators.html">Coordinators</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="achievements.html">Achievements</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Us -->
+                <div class="footer-col footer-contact-list">
+                    <h4>Contact Us</h4>
+                    <p>
+                        <i class="fas fa-phone-alt" style="color: #E5B84B;"></i>
+                        <span>+91 98765 43210</span>
+                    </p>
+                    <p>
+                        <i class="far fa-envelope" style="color: #E5B84B;"></i>
+                        <a href="mailto:qaswa13b@gmail.com">qaswa13b@gmail.com</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt" style="color: #E5B84B;"></i>
+                        <span>SFADC Odamala, Kerala, India</span>
+                    </p>
+                </div>
+
+                <!-- Col 4: Follow Us -->
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-row">
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/qaswa_union_/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="https://whatsapp.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="footer-slogan-script">
+                        Together We Grow...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div>
+                    &copy; 2026 QASWA College Class Union. All Rights Reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="feedback.html">Feedback</a>
+                    <span style="margin: 0 10px; color: rgba(255, 255, 255, 0.3);">|</span>
+                    <a href="union_control_x7z.html">CMS / Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top floating button -->
+    <a href="#main-nav" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+</body>
+</html>

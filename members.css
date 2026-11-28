@@ -1,0 +1,393 @@
+/* ==========================================================================
+   QASWA OFFICIAL MEMBERS DIRECTORY STYLES
+   Matches Reference: media_1795503335320_6ddedf86.jpg
+   Soft blurred campus background, warm cream overlay, emerald green & gold palette,
+   4-column cards grid with circular gold-bordered avatars, location pins, and roll tags.
+   ========================================================================== */
+
+/* Main Members Section Container */
+.qaswa-members-directory-section {
+    position: relative;
+    background-color: #FAF6EF;
+    background-image: url('sfadc_college_campus.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    min-height: calc(100vh - 80px);
+    padding: 56px 0 96px;
+    overflow: hidden;
+}
+
+/* Warm Cream & Golden Soft-Focus Overlay */
+.members-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, 
+        rgba(254, 252, 247, 0.91) 0%, 
+        rgba(250, 244, 233, 0.88) 50%, 
+        rgba(254, 251, 244, 0.92) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Content Wrapper */
+.members-inner-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Heading: "Our Class Union" */
+.members-heading-wrap {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.members-heading-decorative {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.heading-gold-line {
+    display: inline-block;
+    width: 65px;
+    height: 1.5px;
+    background: #c6932b;
+    border-radius: 2px;
+}
+
+.our-class-union-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.title-our {
+    color: #163e32; /* Deep Emerald Green */
+}
+
+.title-class-union {
+    color: #c6932b; /* Warm Gold */
+}
+
+.members-heading-subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #1e3a2f;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* --- SEARCH BAR & FILTERS --- */
+.members-controls-wrap {
+    margin-bottom: 32px;
+}
+
+.members-search-pill {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.members-search-pill .search-icon {
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1e3a2f;
+    font-size: 1.05rem;
+    pointer-events: none;
+}
+
+.members-search-input {
+    width: 100%;
+    padding: 15px 24px 15px 54px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1.5px solid rgba(220, 195, 145, 0.55);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #163e32;
+    box-shadow: 0 4px 20px rgba(180, 150, 100, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.members-search-input::placeholder {
+    color: #6a7870;
+    font-weight: 400;
+}
+
+.members-search-input:focus {
+    background: #FFFFFF;
+    border-color: #c6932b;
+    box-shadow: 0 6px 24px rgba(198, 147, 43, 0.2), inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+/* Filter Pills */
+.members-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.member-filter-pill {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(220, 195, 145, 0.45);
+    border-radius: 9999px;
+    padding: 8px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1e3a2f;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(180, 150, 100, 0.06);
+    transition: all 0.22s ease;
+}
+
+.member-filter-pill:hover {
+    background: #FFFFFF;
+    border-color: #c6932b;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(180, 150, 100, 0.12);
+}
+
+.member-filter-pill.active {
+    background: #143827;
+    color: #FFFFFF;
+    border-color: #143827;
+    box-shadow: 0 4px 14px rgba(20, 56, 39, 0.25);
+}
+
+.member-filter-pill.active i {
+    color: #FFFFFF;
+}
+
+.pill-count-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.07);
+    color: #1e3a2f;
+    transition: all 0.2s ease;
+}
+
+.member-filter-pill.active .pill-count-badge {
+    background: #cca855;
+    color: #143827;
+}
+
+/* --- 4-COLUMN MEMBERS GRID & PROFILE CARDS --- */
+.members-grid-4col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-bottom: 40px;
+}
+
+.qaswa-member-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 253, 248, 0.94) 100%);
+    border: 1.5px solid rgba(224, 184, 101, 0.45);
+    border-radius: 20px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(180, 150, 100, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    position: relative;
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.qaswa-member-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.qaswa-member-card:hover {
+    transform: translateY(-4px);
+    border-color: #c6932b;
+    box-shadow: 0 10px 24px rgba(180, 140, 80, 0.16);
+}
+
+/* Circular Member Avatar with Gold Border */
+.member-avatar-wrap {
+    width: 66px;
+    height: 66px;
+    min-width: 66px;
+    border-radius: 50%;
+    border: 2px solid #d4a337;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    background: #f4efe6;
+    flex-shrink: 0;
+}
+
+.member-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.qaswa-member-card:hover .member-avatar-wrap img {
+    transform: scale(1.08);
+}
+
+/* Member Details Body */
+.member-card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.member-card-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #163e32; /* Dark Emerald Green */
+    margin: 0;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-card-location {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    color: #5a6b63;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-card-location i {
+    color: #c6932b; /* Gold Location Pin */
+    font-size: 0.72rem;
+}
+
+.member-card-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 3px;
+}
+
+/* Role Badge */
+.member-role-badge {
+    background: #fdf3dc;
+    color: #9c6f14;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    font-size: 0.67rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    display: inline-block;
+}
+
+/* Roll Number */
+.member-roll-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #4a5c53;
+}
+
+/* Empty State */
+.members-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 56px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px dashed rgba(220, 195, 145, 0.5);
+    border-radius: 20px;
+}
+
+.members-empty-state i {
+    font-size: 2.8rem;
+    color: #c6932b;
+    margin-bottom: 14px;
+}
+
+.members-empty-state h3 {
+    font-size: 1.25rem;
+    color: #163e32;
+    margin-bottom: 6px;
+}
+
+.members-empty-state p {
+    color: #5a6b63;
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+@media (max-width: 1200px) {
+    .members-grid-4col {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .members-grid-4col {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .heading-gold-line {
+        width: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .qaswa-members-directory-section {
+        padding: 40px 0 70px;
+    }
+    .members-heading-decorative {
+        gap: 12px;
+    }
+    .heading-gold-line {
+        width: 25px;
+    }
+    .members-grid-4col {
+        grid-template-columns: 1fr;
+    }
+    .members-filter-pills {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 8px;
+    }
+    .member-filter-pill {
+        white-space: nowrap;
+    }
+    .members-search-input {
+        padding: 13px 20px 13px 48px;
+        font-size: 0.88rem;
+    }
+}

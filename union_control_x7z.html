@@ -1,0 +1,1499 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QASWA Union Control Center | Institutional CMS</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="qaswa.jpg">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="image-processor.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+    <!-- ==========================================================================
+         SECURITY ACCESS LOCK SCREEN
+         ========================================================================== -->
+    <div id="admin-auth-overlay" role="dialog" aria-modal="true">
+        <div class="auth-lock-card">
+            <div class="auth-crest">
+                <img src="qaswa.jpg" alt="QASWA Crest">
+            </div>
+            <h2>Union Control Portal</h2>
+            <p>Institutional Administrator Verification</p>
+
+            <div class="auth-input-wrap">
+                <i class="fas fa-key"></i>
+                <input type="password" id="adminPass" class="auth-input-field" placeholder="Enter Administrator Passcode" onkeydown="if(event.key==='Enter') verifyAdminAuth()">
+            </div>
+
+            <button id="authSubmitBtn" class="btn-gold" style="width: 100%; padding: 13px;" onclick="verifyAdminAuth()">
+                <i class="fas fa-unlock-alt"></i> Authenticate Session
+            </button>
+
+            <div id="authError" class="auth-error-msg">❌ Invalid administrator credentials</div>
+            <div id="lockoutTimer" class="auth-lockout-timer"></div>
+            
+            <div style="margin-top: 24px; font-size: 0.76rem; color: var(--slate-400);">
+                Authorized personnel only • Session activity is audited
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         ADMIN MAIN LAYOUT
+         ========================================================================== -->
+    <div class="admin-layout">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="qaswa.jpg" alt="QASWA Crest" class="union-logo">
+                <div>
+                    <div class="sidebar-brand-name">QASWA</div>
+                    <div class="sidebar-brand-tag">Union CMS 2.0</div>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link active" data-view="overview">
+                        <i class="fas fa-th-large"></i> <span>Overview</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="members">
+                        <i class="fas fa-users"></i> <span>Members</span>
+                        <span class="sidebar-badge" id="badge-members-count">26</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="committee">
+                        <i class="fas fa-user-shield"></i> <span>Committee</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="coordinators">
+                        <i class="fas fa-sitemap"></i> <span>Coordinators</span>
+                        <span class="sidebar-badge" id="badge-coordinators-count">8</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="gallery">
+                        <i class="fas fa-images"></i> <span>Gallery & Media</span>
+                        <span class="sidebar-badge" id="badge-gallery-count">10</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="pangthi">
+                        <i class="fas fa-newspaper"></i> <span>PANGTHI Newspaper</span>
+                        <span class="sidebar-badge" id="badge-pangthi-count" style="background:#B45309; color:#FFF;">0</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="achievements">
+                        <i class="fas fa-trophy"></i> <span>Achievements</span>
+                        <span class="sidebar-badge" id="badge-achievements-count">6</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="events">
+                        <i class="fas fa-calendar-alt"></i> <span>Events</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="announcements">
+                        <i class="fas fa-bullhorn"></i> <span>Announcements</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="notices">
+                        <i class="fas fa-file-contract"></i> <span>Circular Notices</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="feedback">
+                        <i class="fas fa-inbox"></i> <span>Feedback Inbox</span>
+                        <span class="sidebar-badge" id="badge-feedback-count" style="display:none; background:#DC2626; color:#FFF;">0</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="join-requests">
+                        <i class="fas fa-id-card"></i> <span>Join Requests</span>
+                        <span class="sidebar-badge" id="badge-join-count" style="display:none; background:#D97706; color:#FFF;">0</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="categories">
+                        <i class="fas fa-tags"></i> <span>Categories</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="settings">
+                        <i class="fas fa-cog"></i> <span>Website Settings</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="activity-logs">
+                        <i class="fas fa-history"></i> <span>Activity Logs</span>
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a class="sidebar-nav-link" data-view="security">
+                        <i class="fas fa-shield-alt"></i> <span>Security Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user-block">
+                    <div class="sidebar-user-avatar">A</div>
+                    <div class="sidebar-user-info">
+                        <h5>Council Admin</h5>
+                        <span><i class="fas fa-circle" style="font-size:0.5rem;"></i> Active</span>
+                    </div>
+                </div>
+                <button class="sidebar-logout-btn" title="Sign Out" onclick="logoutAdmin()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEWPORT -->
+        <main class="admin-main">
+            <!-- Top App Bar -->
+            <header class="admin-top-header">
+                <div class="admin-header-left">
+                    <button class="sidebar-mobile-toggle" id="mobileSidebarToggle"><i class="fas fa-bars"></i></button>
+                    <div class="admin-breadcrumb">Control Center &rsaquo; <span id="current-breadcrumb">Overview</span></div>
+                    <div class="db-live-status-pill">
+                        <span class="pulse"></span> Cloud Firestore Connected
+                    </div>
+                </div>
+
+                <div class="admin-header-right">
+                    <button class="btn-secondary" style="font-size:0.82rem; padding: 7px 14px;" onclick="exportFullDatabaseBackup()">
+                        <i class="fas fa-download"></i> Backup JSON
+                    </button>
+                    <a href="index.html" target="_blank" class="btn-primary" style="font-size:0.82rem; padding: 7px 14px;">
+                        <i class="fas fa-globe"></i> View Public Site
+                    </a>
+                </div>
+            </header>
+
+            <!-- Dynamic Module Content Area -->
+            <div class="admin-content-stage">
+
+                <!-- ==============================================================
+                     MODULE 1: OVERVIEW
+                     ============================================================== -->
+                <div id="view-overview" class="admin-module-view active">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Institutional Dashboard Overview</h2>
+                            <p>Real-time metrics, cloud database integrity, and operational summary.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="switchAdminView('gallery')"><i class="fas fa-upload"></i> Media Uploader</button>
+                            <button class="btn-primary" onclick="openAddMemberModal()"><i class="fas fa-user-plus"></i> New Member</button>
+                        </div>
+                    </div>
+
+                    <!-- Metric Cards -->
+                    <div class="admin-metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap navy"><i class="fas fa-users"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-total-members">26</h3>
+                                <span>Total Class Members</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap gold"><i class="fas fa-user-shield"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-total-committee">4</h3>
+                                <span>Incumbent Cabinet</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap emerald"><i class="fas fa-images"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-total-gallery">10</h3>
+                                <span>Archived Photos</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap slate"><i class="fas fa-calendar-check"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-total-events">4</h3>
+                                <span>Scheduled Events</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Metrics Row -->
+                    <div class="admin-metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap navy"><i class="fas fa-sitemap"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-total-coordinators">8</h3>
+                                <span>Portfolio Coordinators</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap gold"><i class="fas fa-trophy"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-total-achievements">9</h3>
+                                <span>Honors & Achievements</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap slate"><i class="fas fa-bullhorn"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-total-announcements">3</h3>
+                                <span>Active Bulletins</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap emerald"><i class="fas fa-inbox"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-unread-feedback">0</h3>
+                                <span>Unread Feedbacks</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap navy"><i class="fas fa-id-card"></i></div>
+                            <div class="metric-data">
+                                <h3 id="stat-pending-joins">0</h3>
+                                <span>Pending Applications</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap slate"><i class="fas fa-database"></i></div>
+                            <div class="metric-data">
+                                <h3>99.9%</h3>
+                                <span>Cloud SLA Online</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions & Audit Stream -->
+                    <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap: 24px;">
+                        <div class="admin-card-box">
+                            <div class="admin-card-box-header">
+                                <h3><i class="fas fa-bolt" style="color:var(--gold-500);"></i> Fast Operational Controls</h3>
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                                <button class="btn-secondary" onclick="openAddMemberModal()"><i class="fas fa-user-plus"></i> Add Class Member</button>
+                                <button class="btn-secondary" onclick="openAddCoordinatorModal()"><i class="fas fa-sitemap"></i> Add Coordinator</button>
+                                <button class="btn-secondary" onclick="openAddAchievementModal()"><i class="fas fa-trophy"></i> Add Achievement</button>
+                                <button class="btn-secondary" onclick="openAddEventModal()"><i class="fas fa-calendar-plus"></i> Schedule New Event</button>
+                                <button class="btn-secondary" onclick="openAddAnnouncementModal()"><i class="fas fa-bullhorn"></i> Publish Bulletin</button>
+                                <button class="btn-secondary" onclick="openAddNoticeModal()"><i class="fas fa-file-plus"></i> Issue Circular</button>
+                                <button class="btn-gold" onclick="exportFullDatabaseBackup()"><i class="fas fa-file-export"></i> Export Snapshot</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-card-box">
+                            <div class="admin-card-box-header">
+                                <h3><i class="fas fa-history" style="color:var(--gold-500);"></i> Live Audit Stream</h3>
+                            </div>
+                            <div id="overview-activity-stream">
+                                <div style="font-size:0.85rem; color:var(--slate-400);">Tracking live events...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 2: MEMBERS MANAGEMENT
+                     ============================================================== -->
+                <div id="view-members" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Class Members Management</h2>
+                            <p>Manage all 26 verified class members, assign roles, and edit profile records.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="openAddMemberModal()"><i class="fas fa-user-plus"></i> Add New Member</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Roll Number</th>
+                                        <th>Union Role</th>
+                                        <th>District Representation</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="members-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 3: COMMITTEE MANAGEMENT
+                     ============================================================== -->
+                <div id="view-committee" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Executive Committee & Leadership Cabinets</h2>
+                            <p>Appoint, reorder, and manage core leadership officers live on the platform.</p>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1.6fr; gap: 24px;">
+                        <!-- Add Committee Form -->
+                        <div class="admin-card-box">
+                            <div class="admin-card-box-header">
+                                <h3><i class="fas fa-user-shield"></i> Appoint Committee Leader</h3>
+                            </div>
+                            <div class="input-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="commName" placeholder="e.g. Riswan">
+                            </div>
+                            <div class="input-group">
+                                <label>Executive Role / Portfolio *</label>
+                                <select id="commRoleSelect" onchange="if(this.value!=='custom') document.getElementById('commRole').value=this.value;">
+                                    <option value="">Select Role or type below...</option>
+                                    <option value="President">President</option>
+                                    <option value="General Secretary">General Secretary</option>
+                                    <option value="Treasurer">Treasurer</option>
+                                    <option value="Vice President">Vice President</option>
+                                    <option value="Joint Secretary">Joint Secretary</option>
+                                    <option value="custom">Other / Custom Portfolio...</option>
+                                </select>
+                                <input type="text" id="commRole" placeholder="e.g. President, General Secretary, Joint Secretary" style="margin-top: 6px;">
+                            </div>
+                            <div class="input-group">
+                                <label>Tenure Period *</label>
+                                <select id="commTenure">
+                                    <option value="2026-2027">2026 – 2027 (Incumbent)</option>
+                                    <option value="2025-2026">2025 – 2026</option>
+                                    <option value="2024-2025">2024 – 2025</option>
+                                    <option value="2023-2024">2023 – 2024</option>
+                                    <option value="2022-2023">2022 – 2023</option>
+                                    <option value="2021-2022">2021 – 2022</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Portrait Photo</label>
+                                <input type="file" id="commImage" accept="image/*">
+                            </div>
+                            <button class="btn-gold" style="width:100%;" onclick="addCommitteeMemberLive()">
+                                Save to Executive Cabinet Live
+                            </button>
+                            <div id="commStatus" style="margin-top:12px; font-size:0.85rem; display:none;"></div>
+                        </div>
+
+                        <!-- Current Committee Table -->
+                        <div class="admin-card-box">
+                            <div class="admin-card-box-header">
+                                <h3><i class="fas fa-crown"></i> Active Leadership Roster</h3>
+                            </div>
+                            <div class="admin-table-responsive">
+                                <table class="admin-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Officer</th>
+                                            <th>Role</th>
+                                            <th>Tenure</th>
+                                            <th>Date Appointed</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="committee-table-body">
+                                        <!-- Rendered dynamically by admin.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 4: COORDINATORS MANAGEMENT
+                     ============================================================== -->
+                <div id="view-coordinators" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Portfolio Coordinators Management</h2>
+                            <p>Manage the operational wing coordinators — academic, arts, sports, media, welfare, and logistics leads.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="openAddCoordinatorModal()"><i class="fas fa-plus"></i> Add Coordinator</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-card-box-header">
+                            <h3><i class="fas fa-sitemap"></i> Active Coordinators Roster</h3>
+                        </div>
+
+                        <!-- Administrative Search & Department Filters -->
+                        <div class="admin-table-toolbar">
+                            <div class="admin-search-wrap">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="admin-coord-search" class="admin-search-input" placeholder="Search coordinators by name, department, role, or location...">
+                            </div>
+                            <div class="admin-filter-bar" id="admin-coord-filters">
+                                <button class="admin-filter-pill active" data-dept="all"><i class="fas fa-th-large"></i> All Portfolios (<span id="admin-coord-count-all">0</span>)</button>
+                                <button class="admin-filter-pill" data-dept="Academic Affairs"><i class="fas fa-book-reader"></i> Academic</button>
+                                <button class="admin-filter-pill" data-dept="Fine Arts & Culture"><i class="fas fa-palette"></i> Arts & Culture</button>
+                                <button class="admin-filter-pill" data-dept="Sports Council"><i class="fas fa-running"></i> Sports</button>
+                                <button class="admin-filter-pill" data-dept="Digital Media & IT"><i class="fas fa-laptop-code"></i> Media & Tech</button>
+                                <button class="admin-filter-pill" data-dept="Member Welfare"><i class="fas fa-hand-holding-heart"></i> Welfare</button>
+                                <button class="admin-filter-pill" data-dept="Operations & Logistics"><i class="fas fa-tasks"></i> Logistics</button>
+                                <button class="admin-filter-pill" data-dept="Outreach & PR"><i class="fas fa-bullhorn"></i> PR & Outreach</button>
+                                <button class="admin-filter-pill" data-dept="Secretariat Records"><i class="fas fa-archive"></i> Records</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Coordinator</th>
+                                        <th>Role / Portfolio</th>
+                                        <th>Department</th>
+                                        <th>Display Order</th>
+                                        <th>Featured</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="coordinators-admin-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 5: ACHIEVEMENTS MANAGEMENT
+                     ============================================================== -->
+                <div id="view-achievements" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Collegiate Achievements &amp; Hall of Fame</h2>
+                            <p>Manage institutional honors, competitive trophies, sports medals, and academic recognitions.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="openAddAchievementModal()"><i class="fas fa-plus"></i> Add Achievement</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-card-box-header">
+                            <h3><i class="fas fa-trophy"></i> Achievement Records</h3>
+                        </div>
+
+                        <!-- Administrative Search & Category Filters -->
+                        <div class="admin-table-toolbar">
+                            <div class="admin-search-wrap">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="admin-ach-search" class="admin-search-input" placeholder="Search achievements by honor title, winner student/team, award, or citation...">
+                            </div>
+                            <div class="admin-filter-bar" id="admin-ach-filters">
+                                <button class="admin-filter-pill active" data-cat="all"><i class="fas fa-trophy"></i> All Honors (<span id="admin-ach-count-all">0</span>)</button>
+                                <button class="admin-filter-pill" data-cat="Academic"><i class="fas fa-graduation-cap"></i> Academic</button>
+                                <button class="admin-filter-pill" data-cat="Arts"><i class="fas fa-palette"></i> Arts & Cultural</button>
+                                <button class="admin-filter-pill" data-cat="Sports"><i class="fas fa-medal"></i> Sports</button>
+                                <button class="admin-filter-pill" data-cat="Competition"><i class="fas fa-award"></i> Competition</button>
+                                <button class="admin-filter-pill" data-cat="Individual"><i class="fas fa-user-graduate"></i> Individual</button>
+                                <button class="admin-filter-pill" data-cat="Group"><i class="fas fa-users"></i> Group</button>
+                                <button class="admin-filter-pill" data-cat="Awards"><i class="fas fa-certificate"></i> Awards & Recognitions</button>
+                                <button class="admin-filter-pill" data-cat="Special"><i class="fas fa-star"></i> Special Achievements</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Achievement</th>
+                                        <th>Category</th>
+                                        <th>Award</th>
+                                        <th>Student / Team</th>
+                                        <th>Date</th>
+                                        <th>Featured</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="achievements-admin-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 6: GALLERY & INTELLIGENT MEDIA VAULT
+                     ============================================================== -->
+                <div id="view-gallery" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Intelligent Media Vault & Uploader</h2>
+                            <p>Automated client-side image compression, WebP encoding, and bulk photograph management.</p>
+                        </div>
+                    </div>
+
+                    <!-- Drag & Drop Uploader Box -->
+                    <div class="admin-card-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                            <h3><i class="fas fa-cloud-upload-alt"></i> Batch Image Uploader</h3>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <label style="font-size:0.85rem; font-weight:600;">Category:</label>
+                                <select id="upload-default-category" style="padding:6px 12px; border-radius:6px; border:1px solid var(--slate-300);">
+                                    <option value="events">Events</option>
+                                    <option value="picnic">Picnic & Tours</option>
+                                    <option value="meetings">Meetings</option>
+                                    <option value="celebrations">Celebrations</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="pangthi">PANGTHI (Exclusive Folder)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="dropzone-container" id="gallery-dropzone">
+                            <i class="fas fa-images dropzone-icon"></i>
+                            <div class="dropzone-title">Drag & Drop Multiple High-Resolution Images Here</div>
+                            <div class="dropzone-sub">Automatic client-side WebP compression (saves up to 80% file weight) • JPEG, PNG, WebP supported</div>
+                            <input type="file" id="gallery-file-input" multiple accept="image/*" style="display:none;">
+                        </div>
+
+                        <!-- Queue List -->
+                        <div id="upload-queue-list"></div>
+
+                        <div style="text-align: right; margin-top: 14px;">
+                            <button class="btn-gold" id="btn-batch-upload" style="display:none;" onclick="startBatchUpload()">
+                                <i class="fas fa-cloud-upload-alt"></i> Upload All Processed Images
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manage Uploaded Photos -->
+                    <div class="admin-card-box">
+                        <div class="admin-card-box-header">
+                            <h3><i class="fas fa-photo-video"></i> Media Repository Catalog</h3>
+                            
+                            <!-- Bulk action toolbar -->
+                            <div id="gallery-bulk-toolbar" style="display:none; align-items:center; gap:12px;">
+                                <span style="font-size:0.85rem; font-weight:600;"><span id="gallery-selected-count">0</span> selected</span>
+                                <select id="bulk-category-select" style="padding:6px 10px; border-radius:6px; border:1px solid var(--slate-300);">
+                                    <option value="events">Move to Events</option>
+                                    <option value="picnic">Move to Picnic</option>
+                                    <option value="meetings">Move to Meetings</option>
+                                    <option value="celebrations">Move to Celebrations</option>
+                                    <option value="sports">Move to Sports</option>
+                                    <option value="pangthi">Move to PANGTHI Folder</option>
+                                </select>
+                                <button class="btn-secondary" style="font-size:0.8rem; padding:6px 12px;" onclick="bulkAssignCategory()">Assign</button>
+                                <button class="btn-secondary" style="font-size:0.8rem; padding:6px 12px; color:#DC2626;" onclick="bulkDeleteGallery()"><i class="fas fa-trash-alt"></i> Bulk Delete</button>
+                            </div>
+
+                            <button class="btn-secondary" style="font-size:0.8rem; padding:6px 12px;" onclick="selectAllGalleryPhotos(true)">Select All</button>
+                        </div>
+
+                        <div class="admin-gallery-grid" id="admin-gallery-grid">
+                            <!-- Rendered dynamically by admin.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE: PANGTHI CLASS NEWSPAPER MANAGEMENT
+                     ============================================================== -->
+                <div id="view-pangthi" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>PANGTHI Student Newspaper Management</h2>
+                            <p>Publish class newspaper issues, manage PDF archives, upload cover pages, and control public visibility.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="openAddPangthiModal()"><i class="fas fa-plus-circle"></i> Publish New Edition</button>
+                            <a href="newspaper.html" target="_blank" class="btn-secondary" style="font-size:0.85rem; padding:8px 14px;"><i class="fas fa-external-link-alt"></i> View Public Paper</a>
+                        </div>
+                    </div>
+
+                    <!-- Filter & Metrics Toolbar -->
+                    <div class="admin-card-box">
+                        <div class="admin-card-box-header">
+                            <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                                <h3><i class="fas fa-newspaper"></i> Newspaper Issues Archive</h3>
+                                <div class="admin-tab-pills" id="admin-pangthi-filter-bar">
+                                    <button class="admin-tab-btn active" data-filter="all" onclick="filterPangthiAdmin('all', this)">All Issues (<span id="admin-pangthi-count-all">0</span>)</button>
+                                    <button class="admin-tab-btn" data-filter="published" onclick="filterPangthiAdmin('published', this)">Published (<span id="admin-pangthi-count-published">0</span>)</button>
+                                    <button class="admin-tab-btn" data-filter="draft" onclick="filterPangthiAdmin('draft', this)">Drafts (<span id="admin-pangthi-count-draft">0</span>)</button>
+                                </div>
+                            </div>
+                            <div class="admin-search-wrap">
+                                <input type="text" id="admin-pangthi-search" placeholder="Search by title, edition..." oninput="searchPangthiAdmin(this.value)">
+                            </div>
+                        </div>
+
+                        <!-- Table of Newspaper Issues -->
+                        <div class="admin-table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:70px;">Cover</th>
+                                        <th>Issue / Title</th>
+                                        <th>Edition No.</th>
+                                        <th>Date</th>
+                                        <th>PDF Document</th>
+                                        <th>Status</th>
+                                        <th style="text-align:right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pangthi-admin-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 5: EVENT MANAGEMENT
+                     ============================================================== -->
+                <div id="view-events" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Event Management System</h2>
+                            <p>Schedule collegiate events, set up live countdown timers, and publish event posters.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="openAddEventModal()"><i class="fas fa-calendar-plus"></i> Schedule Event</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-card-box-header">
+                            <h3><i class="fas fa-calendar-check"></i> Collegiate Schedule & Archives</h3>
+                        </div>
+
+                        <!-- Administrative Search, Status & Category Filters -->
+                        <div class="admin-table-toolbar">
+                            <div class="admin-search-wrap">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="admin-event-search" class="admin-search-input" placeholder="Search events by title, venue, or keyword...">
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                                <div class="admin-filter-bar" id="admin-event-status-filters">
+                                    <button class="admin-filter-pill active" data-status="all"><i class="fas fa-calendar-alt"></i> All Schedule (<span id="admin-event-count-all">0</span>)</button>
+                                    <button class="admin-filter-pill" data-status="upcoming"><i class="fas fa-clock"></i> Upcoming Events</button>
+                                    <button class="admin-filter-pill" data-status="completed"><i class="fas fa-history"></i> Completed</button>
+                                </div>
+                                <div class="admin-filter-bar" id="admin-event-cat-filters">
+                                    <button class="admin-filter-pill active" data-cat="all">All Portfolios</button>
+                                    <button class="admin-filter-pill" data-cat="cultural">Cultural</button>
+                                    <button class="admin-filter-pill" data-cat="academic">Academic</button>
+                                    <button class="admin-filter-pill" data-cat="sports">Sports</button>
+                                    <button class="admin-filter-pill" data-cat="picnic">Tours</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Event Title & Venue</th>
+                                        <th>Status</th>
+                                        <th>Scheduled Date</th>
+                                        <th>Featured (Countdown)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="events-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 6: ANNOUNCEMENT MANAGEMENT
+                     ============================================================== -->
+                <div id="view-announcements" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Announcement Bulletins</h2>
+                            <p>Publish official announcements that appear on the homepage banner ticker and bulletin board.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="openAddAnnouncementModal()"><i class="fas fa-bullhorn"></i> Publish Bulletin</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-card-box-header">
+                            <h3><i class="fas fa-bullhorn"></i> Official Announcements Roster</h3>
+                        </div>
+
+                        <!-- Administrative Search & Priority Filters -->
+                        <div class="admin-table-toolbar">
+                            <div class="admin-search-wrap">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="admin-ann-search" class="admin-search-input" placeholder="Search announcements by title, keyword, or content...">
+                            </div>
+                            <div class="admin-filter-bar" id="admin-ann-filters">
+                                <button class="admin-filter-pill active" data-priority="all"><i class="fas fa-layer-group"></i> All Bulletins (<span id="admin-ann-count-all">0</span>)</button>
+                                <button class="admin-filter-pill" data-priority="high"><i class="fas fa-exclamation-circle"></i> High Priority / Urgent</button>
+                                <button class="admin-filter-pill" data-priority="normal"><i class="fas fa-check-circle"></i> Standard Notices</button>
+                                <button class="admin-filter-pill" data-priority="pinned"><i class="fas fa-thumbtack"></i> Pinned Bulletins</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Announcement Details</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="announcements-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 7: OFFICIAL NOTICES
+                     ============================================================== -->
+                <div id="view-notices" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Official Circular Notices & Charters</h2>
+                            <p>Institutional circulars, examination schedules, and governance charters.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="openAddNoticeModal()"><i class="fas fa-file-contract"></i> Issue Notice</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-card-box-header">
+                            <h3><i class="fas fa-file-contract"></i> Issued Circulars & Charters</h3>
+                        </div>
+
+                        <!-- Administrative Search & Category Filters -->
+                        <div class="admin-table-toolbar">
+                            <div class="admin-search-wrap">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="admin-notice-search" class="admin-search-input" placeholder="Search circular notices by circular number, title, or category...">
+                            </div>
+                            <div class="admin-filter-bar" id="admin-notice-filters">
+                                <button class="admin-filter-pill active" data-cat="all"><i class="fas fa-file-contract"></i> All Notices (<span id="admin-notice-count-all">0</span>)</button>
+                                <button class="admin-filter-pill" data-cat="Academic">Academic</button>
+                                <button class="admin-filter-pill" data-cat="Administrative">Administrative</button>
+                                <button class="admin-filter-pill" data-cat="Examination">Examination</button>
+                                <button class="admin-filter-pill" data-cat="General">General</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Circular No</th>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Date Issued</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="notices-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 8: FEEDBACK INBOX
+                     ============================================================== -->
+                <div id="view-feedback" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Student Feedback Inbox</h2>
+                            <p>Direct inquiries, suggestions, and feedback submitted by students through the public feedback desk.</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Contact</th>
+                                        <th>Status</th>
+                                        <th>Category</th>
+                                        <th>Message</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="feedback-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 9: JOIN REQUESTS
+                     ============================================================== -->
+                <div id="view-join-requests" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Union Membership Applications</h2>
+                            <p>Review student applications submitted from the Join Union portal and approve them directly into the members roster.</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Applicant Info</th>
+                                        <th>Roll Number</th>
+                                        <th>Department</th>
+                                        <th>Review Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="join-requests-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 10: CATEGORIES
+                     ============================================================== -->
+                <div id="view-categories" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Category Taxonomies</h2>
+                            <p>Manage categories for the visual photographic archives and event calendar.</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                            <div class="card">
+                                <h3>Events</h3>
+                                <p>Union inaugural assemblies, general meetings, and class milestones.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Picnic & Tours</h3>
+                                <p>Class trips, nature expeditions (e.g. Vagamon), and outdoor activities.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Academic</h3>
+                                <p>Workshops, technical colloquiums, study groups, and resource sessions.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Celebrations</h3>
+                                <p>Cultural festivals, freshers' receptions, and anniversary galas.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Sports</h3>
+                                <p>Inter-batch athletics, football tournaments, badminton, and games.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Meetings</h3>
+                                <p>Executive committee agendas, delegate debates, and councils.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 11: WEBSITE SETTINGS
+                     ============================================================== -->
+                <div id="view-settings" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Institutional Website Settings</h2>
+                            <p>Manage hero headlines, contact coordinates, ticker notices, and official links.</p>
+                        </div>
+                        <div class="module-header-actions">
+                            <button class="btn-gold" onclick="saveGeneralSettings()"><i class="fas fa-save"></i> Save Settings Live</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="input-group">
+                            <label>Hero Title Headline</label>
+                            <input type="text" id="setting-hero-title" value="Kill the rush, let the union lead.">
+                        </div>
+                        <div class="input-group">
+                            <label>Hero Subtitle Description</label>
+                            <textarea id="setting-hero-subtitle" rows="3">The premier institutional digital ecosystem for QASWA. Coordinating 26 united minds, managing events, preserving living photographic archives, and delivering transparent collegiate governance.</textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Top Announcement Ticker Notice</label>
+                            <input type="text" id="setting-ticker" value="⭐ Welcome to QASWA Platform 2.0 — Verified Institutional Portal with 26 Class Members & Live Archives.">
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Official Union Email</label>
+                                <input type="email" id="setting-email" value="qaswa13b@gmail.com">
+                            </div>
+                            <div class="input-group">
+                                <label>Instagram Profile URL</label>
+                                <input type="url" id="setting-instagram" value="https://www.instagram.com/qaswa_union_/">
+                            </div>
+                        </div>
+                        <button class="btn-gold" onclick="saveGeneralSettings()"><i class="fas fa-save"></i> Save Settings Live</button>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 12: ACTIVITY LOGS
+                     ============================================================== -->
+                <div id="view-activity-logs" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Security & Activity Audit Trail</h2>
+                            <p>Tamper-evident audit log of administrative actions, logins, database edits, and uploads.</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-box">
+                        <div class="admin-table-responsive">
+                            <table class="admin-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Action</th>
+                                        <th>Event Details</th>
+                                        <th>Actor</th>
+                                        <th>Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="logs-table-body">
+                                    <!-- Rendered dynamically by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     MODULE 13: SECURITY SETTINGS
+                     ============================================================== -->
+                <div id="view-security" class="admin-module-view">
+                    <div class="module-header-block">
+                        <div>
+                            <h2>Administrator Security & Credentials</h2>
+                            <p>Update administrator access passcodes, manage session expiration, and audit security.</p>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                        <div class="admin-card-box">
+                            <div class="admin-card-box-header">
+                                <h3><i class="fas fa-key"></i> Update Access Passphrase</h3>
+                            </div>
+                            <div class="input-group">
+                                <label>Current Administrator Passcode *</label>
+                                <input type="password" id="sec-curr-pass" placeholder="Enter current passcode">
+                            </div>
+                            <div class="input-group">
+                                <label>New Passphrase (Min 8 characters) *</label>
+                                <input type="password" id="sec-new-pass" placeholder="Enter new strong passphrase">
+                            </div>
+                            <div class="input-group">
+                                <label>Confirm New Passphrase *</label>
+                                <input type="password" id="sec-conf-pass" placeholder="Confirm new passphrase">
+                            </div>
+                            <button class="btn-gold" onclick="updateAdminPassphrase()">Update Passphrase</button>
+                        </div>
+
+                        <div class="admin-card-box">
+                            <div class="admin-card-box-header">
+                                <h3><i class="fas fa-shield-alt"></i> Security Posture</h3>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:16px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--slate-100);">
+                                    <span>Brute-Force Lockout Protection</span>
+                                    <span class="badge-status published">Active (5 Attempts)</span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--slate-100);">
+                                    <span>Session Expiry Window</span>
+                                    <span class="badge-status published">3 Hours (Auto-Invalidate)</span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--slate-100);">
+                                    <span>Cryptographic Hash Algorithm</span>
+                                    <span class="badge-status published">SHA-256 + Salt</span>
+                                </div>
+                                <div style="margin-top: 14px;">
+                                    <button class="btn-secondary" style="color:#DC2626;" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Invalidate Session Immediately</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================================================
+         MODALS: MEMBER, EVENT, ANNOUNCEMENT, NOTICE
+         ========================================================================== -->
+
+    <!-- Member Modal -->
+    <div id="modal-member" class="admin-modal-overlay" role="dialog" aria-modal="true">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3 id="modal-member-title">Add Class Member</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-member')">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <input type="hidden" id="member-form-id">
+                <div class="input-group">
+                    <label>Full Student Name *</label>
+                    <input type="text" id="modal-member-name" placeholder="e.g. Sahad">
+                </div>
+                <div class="input-group">
+                    <label>Roll Number *</label>
+                    <input type="text" id="modal-member-roll" placeholder="e.g. QAS-09">
+                </div>
+                <div class="input-group">
+                    <label>Union Role *</label>
+                    <select id="modal-member-role">
+                        <option value="Member">General Class Member</option>
+                        <option value="President">President</option>
+                        <option value="General Secretary">General Secretary</option>
+                        <option value="Secretary">Secretary</option>
+                        <option value="Treasurer">Treasurer</option>
+                        <option value="Vice President">Vice President</option>
+                        <option value="Joint Secretary">Joint Secretary</option>
+                        <option value="Executive">Executive Member</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>District *</label>
+                    <select id="modal-member-district">
+                        <option value="Malappuram">Malappuram, Kerala</option>
+                        <option value="Palakkad">Palakkad, Kerala</option>
+                        <option value="Kozhikode">Kozhikode, Kerala</option>
+                        <option value="Wayanad">Wayanad, Kerala</option>
+                        <option value="Thrissur">Thrissur, Kerala</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Profile Photograph (Optional)</label>
+                    <input type="file" id="modal-member-photo" accept="image/*">
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-member')">Cancel</button>
+                <button class="btn-gold" onclick="saveMemberRecord()">Save Member</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="modal-event" class="admin-modal-overlay" role="dialog" aria-modal="true">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3>Schedule New Event</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-event')">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <div class="input-group">
+                    <label>Event Title *</label>
+                    <input type="text" id="event-title" placeholder="e.g. Annual Union Fest">
+                </div>
+                <div class="input-group">
+                    <label>Venue / Location *</label>
+                    <input type="text" id="event-venue" placeholder="e.g. Main Auditorium">
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Date & Time *</label>
+                        <input type="datetime-local" id="event-date">
+                    </div>
+                    <div class="input-group">
+                        <label>Category</label>
+                        <select id="event-category">
+                            <option value="cultural">Cultural</option>
+                            <option value="academic">Academic</option>
+                            <option value="sports">Sports</option>
+                            <option value="picnic">Tour / Picnic</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="event-desc" rows="3" placeholder="Event overview, objectives, and schedule..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Event Poster</label>
+                    <input type="file" id="event-poster" accept="image/*">
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="event-featured" style="width:auto;">
+                    <label for="event-featured" style="margin:0; font-size:0.88rem; font-weight:600;">Feature on Homepage Countdown</label>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-event')">Cancel</button>
+                <button class="btn-gold" onclick="saveEventRecord()">Publish Event</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div id="modal-announcement" class="admin-modal-overlay" role="dialog" aria-modal="true">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3>Publish Official Bulletin</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-announcement')">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <div class="input-group">
+                    <label>Announcement Headline *</label>
+                    <input type="text" id="ann-title" placeholder="Headline">
+                </div>
+                <div class="input-group">
+                    <label>Priority</label>
+                    <select id="ann-priority">
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="normal">Standard Priority</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Bulletin Content *</label>
+                    <textarea id="ann-content" rows="4" placeholder="Announcement details..."></textarea>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="ann-pinned" style="width:auto;" checked>
+                    <label for="ann-pinned" style="margin:0; font-size:0.88rem; font-weight:600;">Pin to top of homepage bulletin</label>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-announcement')">Cancel</button>
+                <button class="btn-gold" onclick="saveAnnouncementRecord()">Publish Bulletin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coordinator Modal -->
+    <div id="modal-coordinator" class="admin-modal-overlay" role="dialog" aria-modal="true">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3 id="coordinator-modal-title">Add Portfolio Coordinator</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-coordinator')">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <input type="hidden" id="coordinator-form-id">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                    <div class="input-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="coord-name" placeholder="e.g. Adhil">
+                    </div>
+                    <div class="input-group">
+                        <label>Role / Portfolio *</label>
+                        <input type="text" id="coord-role" placeholder="e.g. Academic Coordinator">
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                    <div class="input-group">
+                        <label>Department *</label>
+                        <select id="coord-department">
+                            <option value="Academic Affairs">Academic Affairs</option>
+                            <option value="Fine Arts &amp; Culture">Fine Arts &amp; Culture</option>
+                            <option value="Sports Council">Sports Council</option>
+                            <option value="Digital Media &amp; IT">Digital Media &amp; IT</option>
+                            <option value="Member Welfare">Member Welfare</option>
+                            <option value="Logistics &amp; Events">Logistics &amp; Events</option>
+                            <option value="Public Relations">Public Relations</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Display Order</label>
+                        <input type="number" id="coord-order" placeholder="1" min="1" max="20" value="1">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Location (District)</label>
+                    <input type="text" id="coord-location" placeholder="e.g. Malappuram, Kerala">
+                </div>
+                <div class="input-group">
+                    <label>Short Biography</label>
+                    <textarea id="coord-bio" rows="3" placeholder="Brief coordinator responsibilities description..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Contact Email (optional)</label>
+                    <input type="email" id="coord-contact" placeholder="coordinator@email.com">
+                </div>
+                <div class="input-group">
+                    <label>Profile Photo</label>
+                    <input type="file" id="coord-photo" accept="image/*">
+                    <div id="coord-photo-status" style="font-size:0.82rem; margin-top:6px; color:var(--slate-500);"></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                    <input type="checkbox" id="coord-featured" style="width:auto;">
+                    <label for="coord-featured" style="margin:0; font-size:0.88rem; font-weight:600;">Feature on Homepage</label>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+                    <input type="checkbox" id="coord-active" style="width:auto;" checked>
+                    <label for="coord-active" style="margin:0; font-size:0.88rem; font-weight:600;">Active (Visible on public site)</label>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-coordinator')">Cancel</button>
+                <button class="btn-gold" onclick="saveCoordinatorRecord()"><i class="fas fa-save"></i> Save Coordinator</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Modal -->
+    <div id="modal-achievement" class="admin-modal-overlay" role="dialog" aria-modal="true">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3 id="achievement-modal-title">Add Collegiate Achievement</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-achievement')">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <input type="hidden" id="achievement-form-id">
+                <div class="input-group">
+                    <label>Achievement Title *</label>
+                    <input type="text" id="ach-title" placeholder="e.g. University Arts Fest Overall Runners-Up">
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                    <div class="input-group">
+                        <label>Category *</label>
+                        <select id="ach-category">
+                            <option value="Academic Achievements">Academic Achievements</option>
+                            <option value="Arts and Cultural Achievements">Arts and Cultural Achievements</option>
+                            <option value="Sports Achievements">Sports Achievements</option>
+                            <option value="Competition Winners">Competition Winners</option>
+                            <option value="Individual Achievements">Individual Achievements</option>
+                            <option value="Group Achievements">Group Achievements</option>
+                            <option value="Awards and Recognitions">Awards and Recognitions</option>
+                            <option value="Special Achievements">Special Achievements</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Award / Honor *</label>
+                        <input type="text" id="ach-award" placeholder="e.g. Gold Medal, First Prize, Trophy">
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                    <div class="input-group">
+                        <label>Student / Team Name *</label>
+                        <input type="text" id="ach-student" placeholder="e.g. QASWA Cultural Delegation">
+                    </div>
+                    <div class="input-group">
+                        <label>Achievement Date *</label>
+                        <input type="date" id="ach-date">
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                    <div class="input-group">
+                        <label>Display Order</label>
+                        <input type="number" id="ach-order" min="1" max="50" value="1">
+                    </div>
+                    <div class="input-group">
+                        <label>Direct Certificate URL (Optional)</label>
+                        <input type="url" id="ach-cert-url" placeholder="https://example.com/certificate.pdf">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="ach-description" rows="3" placeholder="Describe the achievement context, event, and significance..."></textarea>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                    <div class="input-group">
+                        <label>Achievement Photo</label>
+                        <input type="file" id="ach-photo" accept="image/*">
+                        <div id="ach-photo-status" style="font-size:0.82rem; margin-top:6px; color:var(--slate-500);"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>Certificate Attachment (File)</label>
+                        <input type="file" id="ach-certificate" accept="image/*,application/pdf">
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                    <input type="checkbox" id="ach-featured" style="width:auto;">
+                    <label for="ach-featured" style="margin:0; font-size:0.88rem; font-weight:600;">Feature in Hall of Fame Banner</label>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-achievement')">Cancel</button>
+                <button class="btn-gold" onclick="saveAchievementRecord()"><i class="fas fa-trophy"></i> Save Achievement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notice Modal -->
+    <div id="modal-notice" class="admin-modal-overlay" role="dialog" aria-modal="true">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3>Issue Circular Notice</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-notice')">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <div class="input-group">
+                    <label>Circular Reference Number</label>
+                    <input type="text" id="notice-number" placeholder="e.g. CIR-05/2026">
+                </div>
+                <div class="input-group">
+                    <label>Notice Subject / Title *</label>
+                    <input type="text" id="notice-title" placeholder="Notice subject">
+                </div>
+                <div class="input-group">
+                    <label>Category</label>
+                    <select id="notice-category">
+                        <option value="Academic">Academic</option>
+                        <option value="Governance">Governance</option>
+                        <option value="Finance">Finance & Welfare</option>
+                        <option value="Administration">General Administration</option>
+                    </select>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-notice')">Cancel</button>
+                <button class="btn-gold" onclick="saveNoticeRecord()">Issue Notice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANGTHI Newspaper Issue Modal -->
+    <div id="modal-pangthi" class="admin-modal-overlay" role="dialog" aria-modal="true">
+        <div class="admin-modal-box" style="max-width: 650px;">
+            <div class="admin-modal-header">
+                <h3 id="modal-pangthi-title"><i class="fas fa-newspaper"></i> Publish Newspaper Issue</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-pangthi')">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <input type="hidden" id="pangthi-edit-id">
+                
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label>Issue Title *</label>
+                        <input type="text" id="pangthi-title" placeholder="e.g. Voices of QASWA – Special Edition">
+                    </div>
+                    <div class="input-group">
+                        <label>Issue / Edition Number *</label>
+                        <input type="text" id="pangthi-edition" placeholder="e.g. Vol. 1, Issue 01">
+                    </div>
+                </div>
+
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label>Publication Date *</label>
+                        <input type="date" id="pangthi-date">
+                    </div>
+                    <div class="input-group">
+                        <label>Visibility Status</label>
+                        <select id="pangthi-status">
+                            <option value="published">Published (Visible Publicly)</option>
+                            <option value="draft">Draft (Hidden from Public)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Short Description / Synopsis</label>
+                    <textarea id="pangthi-desc" rows="3" placeholder="Brief summary of highlights, articles, and theme of this newspaper issue..."></textarea>
+                </div>
+
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label>Front Cover Image (Upload or URL)</label>
+                        <input type="file" id="pangthi-cover-file" accept="image/*" onchange="previewPangthiCover(this)">
+                        <input type="url" id="pangthi-cover-url" placeholder="Or enter Cover Image URL..." style="margin-top: 6px;">
+                        <div id="pangthi-cover-preview" style="margin-top: 8px; display: none;">
+                            <img src="" id="pangthi-cover-preview-img" style="max-height: 100px; border-radius: 6px; border: 1px solid var(--slate-300);">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Newspaper PDF Document (Upload or URL) *</label>
+                        <input type="file" id="pangthi-pdf-file" accept=".pdf,application/pdf" onchange="handlePangthiPdfFile(this)">
+                        <input type="url" id="pangthi-pdf-url" placeholder="Or enter PDF URL (Drive / Cloud / CDN)..." style="margin-top: 6px;">
+                        <div id="pangthi-pdf-info" style="margin-top: 6px; font-size: 0.8rem; color: #166534; font-weight: 600; display: none;"></div>
+                    </div>
+                </div>
+
+                <div id="pangthi-upload-status" style="display:none; padding:10px; border-radius:6px; background:#FEF3C7; color:#92400E; font-size:0.85rem; margin-top:12px;"></div>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-pangthi')">Cancel</button>
+                <button class="btn-gold" id="btn-save-pangthi" onclick="savePangthiRecord()"><i class="fas fa-check-circle"></i> Save Issue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANGTHI Newspaper In-Admin Preview Modal -->
+    <div id="modal-pangthi-preview" class="admin-modal-overlay" role="dialog" aria-modal="true">
+        <div class="admin-modal-box" style="max-width: 900px; width: 95%;">
+            <div class="admin-modal-header">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fas fa-file-pdf" style="color:#DC2626; font-size:1.3rem;"></i>
+                    <h3 id="preview-pangthi-heading">Newspaper Issue Preview</h3>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal('modal-pangthi-preview')">&times;</button>
+            </div>
+            <div class="admin-modal-body" style="padding: 16px;">
+                <div class="pangthi-pdf-frame-wrap" id="admin-pdf-frame-wrap">
+                    <iframe id="admin-pdf-iframe" src="" title="PANGTHI Newspaper Preview"></iframe>
+                </div>
+            </div>
+            <div class="admin-modal-footer" style="justify-content: space-between;">
+                <div id="admin-preview-meta" style="font-size:0.84rem; color:var(--slate-500);"></div>
+                <div style="display:flex; gap:8px;">
+                    <a id="admin-preview-direct-link" href="#" target="_blank" class="btn-secondary" style="font-size:0.82rem; padding:6px 12px;"><i class="fas fa-external-link-alt"></i> Open Full Document</a>
+                    <button class="btn-gold" onclick="closeModal('modal-pangthi-preview')">Close Preview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
