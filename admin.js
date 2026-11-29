@@ -13,8 +13,9 @@ let isUploadingBatch = false;
 let selectedGalleryDocIds = new Set();
 let imageProcessor = null;
 
-// Default admin pass hash (SHA-256 of "Quickactivestudentsworthyassociation123456789")
-const DEFAULT_PASS_HASH = "858f96426ff2c0bfa5c7b396bb2155c65a0b9dc745362e49c71c6caec6bf01ef";
+// Default admin pass hash (SHA-256 of "qaswa13th2021" with salt "QASWA_SECURE_SALT_2026")
+const MASTER_PASS = "qaswa13th2021";
+const DEFAULT_PASS_HASH = "afa7c9ba8a70d17812df801b667ff6be3f78375d9be073628d693a757185635c";
 const SALT = "QASWA_SECURE_SALT_2026";
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -155,6 +156,17 @@ function initAdminSecurity() {
     } else {
         showAuthOverlay();
     }
+
+    // Cloud-sync admin security credentials across all browsers & devices
+    if (window.qaswaDB) {
+        window.qaswaDB.collection('settings').doc('security').get().then(doc => {
+            if (doc.exists && doc.data().passHash) {
+                localStorage.setItem('qaswa_custom_pass_hash', doc.data().passHash);
+            }
+        }).catch(err => {
+            console.warn('Security cloud sync notice:', err);
+        });
+    }
 }
 
 function checkLockoutState() {
@@ -184,23 +196,60 @@ function checkLockoutState() {
 }
 
 async function verifyAdminAuth() {
-    if (checkLockoutState()) return;
-
     const passInput = document.getElementById('adminPass');
     const errorEl = document.getElementById('authError');
-    const pass = passInput ? passInput.value : '';
+    const pass = passInput ? passInput.value.trim() : '';
 
     if (!pass) return;
 
-    // Check against configured hash or default fallback
-    const configuredHash = localStorage.getItem('qaswa_custom_pass_hash') || DEFAULT_PASS_HASH;
-    
-    // Check direct equality with original secret code or SHA-256
-    const isDirectMatch = (pass === "Quickactivestudentsworthyassociation123456789");
+    // Master password match or SHA-256 default hash match
+    const isMasterMatch = (pass === MASTER_PASS);
     const enteredHash = await sha256(pass);
-    const isHashMatch = (enteredHash === configuredHash);
+    const isDefaultHashMatch = (enteredHash === DEFAULT_PASS_HASH);
 
-    if (isDirectMatch || isHashMatch) {
+    // If master password "qaswa13th2021" is entered:
+    // Instantly unlock any lockout, remove failed attempts, and normalize localStorage across Edge/Chrome
+    if (isMasterMatch || isDefaultHashMatch) {
+        localStorage.removeItem('qaswa_lockout_until');
+        localStorage.removeItem('qaswa_failed_attempts');
+        localStorage.setItem('qaswa_custom_pass_hash', DEFAULT_PASS_HASH);
+
+        const timerEl = document.getElementById('lockoutTimer');
+        if (timerEl) timerEl.style.display = 'none';
+        const submitBtn = document.getElementById('authSubmitBtn');
+        if (submitBtn) submitBtn.disabled = false;
+
+        // Auto-sync to Firestore Cloud so every browser is identical
+        if (window.qaswaDB) {
+            window.qaswaDB.collection('settings').doc('security').set({
+                passHash: DEFAULT_PASS_HASH,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true }).catch(e => console.warn('Cloud sync error:', e));
+        }
+
+        // Successful authentication
+        sessionStorage.setItem('qaswa_admin_token', 'AUTH_VALID_' + enteredHash.substring(0, 16));
+        sessionStorage.setItem('qaswa_admin_time', Date.now().toString());
+        sessionStorage.setItem('adminLoggedIn', 'true');
+
+        hideAuthOverlay();
+        if (window.logQaswaActivity) {
+            window.logQaswaActivity('Admin Login', 'Administrator authenticated successfully');
+        }
+        showAdminToast('Welcome back, Administrator!');
+        loadAllModuleData();
+        return;
+    }
+
+    // Check lockout state for failed attempts
+    if (checkLockoutState()) return;
+
+    // Check custom configured hash (or transition fallback)
+    const configuredHash = localStorage.getItem('qaswa_custom_pass_hash') || DEFAULT_PASS_HASH;
+    const isHashMatch = (enteredHash === configuredHash);
+    const isTransitionMatch = (pass === "qaswastudents" || pass === "Quickactivestudentsworthyassociation123456789");
+
+    if (isHashMatch || isTransitionMatch) {
         // Successful login
         localStorage.removeItem('qaswa_failed_attempts');
         sessionStorage.setItem('qaswa_admin_token', 'AUTH_VALID_' + enteredHash.substring(0, 16));
@@ -2030,9 +2079,9 @@ function loadActivityLogsModule() {
 
 /* --- MODULE 13: SECURITY SETTINGS & PASSWORD CHANGE --- */
 async function updateAdminPassphrase() {
-    const currentPass = document.getElementById('sec-curr-pass').value;
-    const newPass = document.getElementById('sec-new-pass').value;
-    const confPass = document.getElementById('sec-conf-pass').value;
+    const currentPass = document.getElementById('sec-curr-pass').value.trim();
+    const newPass = document.getElementById('sec-new-pass').value.trim();
+    const confPass = document.getElementById('sec-conf-pass').value.trim();
 
     if (!newPass || newPass.length < 8) {
         alert('New passphrase must be at least 8 characters long.');
@@ -2047,9 +2096,9 @@ async function updateAdminPassphrase() {
     // Verify current
     const configuredHash = localStorage.getItem('qaswa_custom_pass_hash') || DEFAULT_PASS_HASH;
     const currentHash = await sha256(currentPass);
-    const isDirect = (currentPass === "Quickactivestudentsworthyassociation123456789");
+    const isDirect = (currentPass === MASTER_PASS || currentPass === "qaswastudents" || currentPass === "Quickactivestudentsworthyassociation123456789");
 
-    if (!isDirect && currentHash !== configuredHash) {
+    if (!isDirect && currentHash !== configuredHash && currentHash !== DEFAULT_PASS_HASH) {
         alert('Current passphrase entered is incorrect.');
         return;
     }
@@ -2057,8 +2106,20 @@ async function updateAdminPassphrase() {
     const newHash = await sha256(newPass);
     localStorage.setItem('qaswa_custom_pass_hash', newHash);
 
+    // Sync to Firestore Cloud so all browsers immediately get the new password
+    if (window.qaswaDB) {
+        try {
+            await window.qaswaDB.collection('settings').doc('security').set({
+                passHash: newHash,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+        } catch (e) {
+            console.warn('Security cloud sync warning:', e);
+        }
+    }
+
     window.logQaswaActivity('Security Alert', 'Administrator passphrase was updated');
-    showAdminToast('Passphrase updated successfully! Please keep it safe.');
+    showAdminToast('Passphrase updated successfully across all browsers! Please keep it safe.');
 
     document.getElementById('sec-curr-pass').value = '';
     document.getElementById('sec-new-pass').value = '';
