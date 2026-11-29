@@ -4233,6 +4233,114 @@ body:not(.admin-body) .public-admin-control {
     box-shadow: 0 6px 18px rgba(229, 184, 75, 0.5);
 }
 
+/* Ultimate Navbar - Mobile Hamburger & Navigation Drawer */
+.ultimate-navbar .checkbtn {
+    display: none;
+    color: #E5B84B !important;
+    font-size: 1.35rem;
+    cursor: pointer;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(229, 184, 75, 0.12);
+    border: 1px solid rgba(229, 184, 75, 0.35);
+    transition: all 0.2s ease;
+    line-height: 1;
+}
+
+.ultimate-navbar .checkbtn:hover,
+.ultimate-navbar .checkbtn:active {
+    background: rgba(229, 184, 75, 0.25);
+    color: #FFFFFF !important;
+}
+
+@media (max-width: 950px) {
+    .ultimate-navbar .checkbtn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .ultimate-navbar .desktop-only {
+        display: none !important;
+    }
+    
+    .ultimate-navbar .mobile-only {
+        display: block !important;
+        width: 100%;
+        max-width: 320px;
+        margin-top: 8px;
+    }
+
+    .ultimate-navbar .mobile-only .btn-signup {
+        display: flex !important;
+        justify-content: center;
+        width: 100%;
+        font-size: 0.95rem !important;
+        padding: 12px 24px !important;
+        text-align: center;
+    }
+
+    .ultimate-navbar .nav-links {
+        position: fixed !important;
+        top: 66px !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: calc(100vh - 66px) !important;
+        background: rgba(7, 16, 38, 0.98) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        padding: 28px 20px 80px !important;
+        gap: 12px !important;
+        transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        z-index: 9999 !important;
+        overflow-y: auto !important;
+        border-top: 1px solid rgba(229, 184, 75, 0.2) !important;
+    }
+
+    .ultimate-navbar #check:checked ~ .nav-links {
+        left: 0 !important;
+    }
+
+    .ultimate-navbar #check:checked ~ .checkbtn {
+        background: rgba(229, 184, 75, 0.25) !important;
+        color: #FFFFFF !important;
+        border-color: #E5B84B !important;
+    }
+
+    .ultimate-navbar #check:checked ~ .checkbtn i::before {
+        content: "\f00d" !important;
+    }
+
+    .ultimate-navbar .nav-links li {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+    }
+
+    .ultimate-navbar .nav-links li a {
+        display: block !important;
+        font-size: 1.05rem !important;
+        padding: 11px 18px !important;
+        border-radius: 10px !important;
+        color: rgba(255, 255, 255, 0.92) !important;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.2s ease;
+    }
+
+    .ultimate-navbar .nav-links li a:hover,
+    .ultimate-navbar .nav-links li a.active {
+        background: #E5B84B !important;
+        color: #0A1224 !important;
+        font-weight: 700 !important;
+        border-color: #E5B84B !important;
+        box-shadow: 0 4px 16px rgba(229, 184, 75, 0.3);
+    }
+}
+
 /* 2. Cinematic Hero Image Slider */
 .ultimate-hero-slider {
     position: relative;
